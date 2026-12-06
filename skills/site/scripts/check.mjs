@@ -13,12 +13,12 @@
 //
 //   node check.mjs shoot <file or URL> [--width 1440] [--height 900]
 //        [--selector "<css>"] [--js "<code run before the shot>"] [--wait 1500]
-//        [--nojs] [--out shot.png]
+//        [--nojs] [--reduce] [--out shot.png]
 //     One screenshot, for the core visual alone or the signature in a given
 //     state. With --selector, only that element (full height).
 //
 // The page gets 2 seconds after load before screenshots: intro animations must be done by then.
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync, statSync, rmSync, copyFileSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
@@ -29,7 +29,7 @@ const mode = argv[0] === 'shoot' ? 'shoot' : 'check';
 if (mode === 'shoot') argv.shift();
 const opt = (name, def) => { const i = argv.indexOf('--' + name); if (i < 0) return def; const v = argv[i + 1]; argv.splice(i, 2); return v; };
 const flag = name => { const i = argv.indexOf('--' + name); if (i < 0) return false; argv.splice(i, 1); return true; };
-const S = { width: +opt('width', 1440), height: +opt('height', 0), selector: opt('selector', null), js: opt('js', null), wait: +opt('wait', 2000), nojs: flag('nojs'), out: opt('out', null), writeOg: flag('write-og') };
+const S = { width: +opt('width', 1440), height: +opt('height', 0), selector: opt('selector', null), js: opt('js', null), wait: +opt('wait', 2000), nojs: flag('nojs'), reduce: flag('reduce'), out: opt('out', null), writeOg: flag('write-og') };
 if (!S.height) S.height = S.width < 768 ? 844 : 900;
 const [target, outArg] = argv;
 if (!target) { console.error('Usage: node check.mjs <index.html or URL> [out-folder]\n       node check.mjs shoot <file or URL> [--width W] [--selector CSS] [--js CODE] [--nojs] [--out file.png]'); process.exit(2); }
@@ -85,7 +85,8 @@ await send('Runtime.enable'); await send('Log.enable'); await send('Page.enable'
 if (mode === 'shoot') {
   const out = resolve(S.out || `shot-${S.width}.png`);
   mkdirSync(dirname(out), { recursive: true });
-  await open(S.width, S.height, S.width < 768, { nojs: S.nojs, wait: S.wait });
+  await open(S.width, S.height, S.width < 768, { nojs: S.nojs, reduce: S.reduce, wait: S.wait });
+  if (!S.nojs) await ev("document.documentElement.style.scrollBehavior = 'auto'");
   if (S.js) { try { await ev(`(async () => { ${S.js} })()`); } catch (e) { console.error('Your --js failed: ' + e.message.split('\n')[0]); } await sleep(700); }
   const clip = S.selector
     ? await ev(`(() => { const el = document.querySelector(${JSON.stringify(S.selector)}); if (!el) return null; el.scrollIntoView(); const r = el.getBoundingClientRect(); return { x: Math.max(0, r.left), y: r.top + scrollY, width: Math.min(r.width, innerWidth), height: Math.max(1, r.height) }; })()`)
@@ -116,7 +117,8 @@ const AUDIT = `(() => {
     if (cs.content === 'none' || cs.content === 'normal') continue;
     const w = parseFloat(cs.width); if ((cs.position === 'absolute' || cs.position === 'fixed') && w > vw) pseudo.push(name(e) + p + ' is ' + Math.round(w) + 'px wide');
   }
-  const imgs = [...document.images].filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('src'));
+  const shown = i => i.getClientRects().length > 0 && getComputedStyle(i).visibility !== 'hidden';
+  const imgs = [...document.images].filter(i => shown(i) && (!i.complete || !i.naturalWidth)).map(i => i.getAttribute('src'));
   return { pageWidth: document.documentElement.scrollWidth, viewport: innerWidth, expected: __EXPECTED__, sections: ${SECTIONS}.length, tooWide: wide, clippedWide: clipped, widePseudo: pseudo.slice(0, 6), brokenImages: imgs };
 })()`;
 const CONTRAST = `(() => {
@@ -170,11 +172,13 @@ for (const [label, width, height, mobile] of [['desktop', 1440, 900, false], ['p
 }
 
 await open(1440, 900, false, { reduce: true });
-await shotTo(join(out, 'reduced-motion.png'), { x: 0, y: 0, width: 1440, height: 900 });
+const fullH = async () => Math.min(16000, await ev('document.documentElement.scrollHeight'));
+await shotTo(join(out, 'reduced-motion-full-page.png'), { x: 0, y: 0, width: 1440, height: await fullH() });
 report.page = await ev(`(() => {
   const html = document.documentElement.outerHTML;
   const meta = n => document.querySelector('meta[name="' + n + '"], meta[property="' + n + '"]')?.content || null;
-  const ctx = node => { let e = node.nodeType === 3 ? node.parentElement : node; while (e && e.parentElement && e.textContent.trim().length < 50) e = e.parentElement; return (e ? e.textContent : '').replace(/\\s+/g, ' ').trim().slice(0, 70); };
+  const words = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const out = []; for (let t; (t = w.nextNode());) out.push(t.textContent); return out.join(' '); };
+  const ctx = node => { let e = node.nodeType === 3 ? node.parentElement : node; while (e && e.parentElement && e.textContent.trim().length < 50) e = e.parentElement; return (e ? words(e) : '').replace(/\\s+/g, ' ').trim().slice(0, 70); };
   const todo = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = walker.nextNode());) for (const m of n.textContent.matchAll(/\\[(?:to[\\s\\u00a0\\u202f]fill|à[\\s\\u00a0\\u202f]compléter|a[\\s\\u00a0\\u202f]completer)[^\\]]*\\]/gi)) todo.push(m[0] + (m[0].length < 16 ? '  (in: "' + ctx(n) + '")' : ''));
@@ -190,17 +194,21 @@ report.page = await ev(`(() => {
 })()`);
 for (const [label, width, height, mobile] of [['desktop', 1440, 900, false], ['phone', 390, 844, true]]) {
   await open(width, height, mobile, { nojs: true, wait: 1500 });
-  await shotTo(join(out, `${label}-no-javascript.png`), { x: 0, y: 0, width, height });
+  await shotTo(join(out, `${label}-no-javascript-full-page.png`), { x: 0, y: 0, width, height: Math.min(16000, await ev('document.documentElement.scrollHeight')) });
   if (label === 'desktop') report.noJavascriptTextLength = await ev('document.body.innerText.length');
 }
 
-if (S.writeOg && localFile && report.page.ogImage && !/^https?:/.test(report.page.ogImage) && /\.png$/i.test(report.page.ogImage)) {
+if (S.writeOg && localFile && report.page.ogImage && !/^https?:/.test(report.page.ogImage)) {
   const dest = resolve(dirname(localFile), report.page.ogImage);
-  mkdirSync(dirname(dest), { recursive: true }); copyFileSync(join(out, 'og-candidate.png'), dest);
-  report.ogWritten = dest;
+  mkdirSync(dirname(dest), { recursive: true });
+  if (/\.png$/i.test(dest)) { copyFileSync(join(out, 'og-candidate.png'), dest); report.ogWritten = dest; }
+  else if (/\.jpe?g$/i.test(dest)) {
+    const sips = spawnSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '80', join(out, 'og-candidate.png'), '--out', dest]);
+    if (sips.status === 0) report.ogWritten = dest; else report.ogNote = 'could not write a JPEG here (no sips): point og:image to assets/og.png instead';
+  }
 }
 report.heavyImages = report.page.imageFiles.filter(u => u.startsWith('file:')).map(u => { try { return [u, statSync(fileURLToPath(u)).size]; } catch { return [u, -1]; } })
-  .filter(([, s]) => s > 300 * 1024 || s < 0).map(([u, s]) => s < 0 ? `${u.split('/').pop()}: missing` : `${u.split('/').pop()}: ${Math.round(s / 1024)} KB`);
+  .filter(([u, s]) => s < 0 || s > (/\/og\.(png|jpe?g)$/i.test(u) ? 1024 : 300) * 1024).map(([u, s]) => s < 0 ? `${u.split('/').pop()}: missing` : `${u.split('/').pop()}: ${Math.round(s / 1024)} KB`);
 delete report.page.imageFiles;
 if (localFile) report.htmlKB = Math.round(statSync(localFile).size / 1024);
 writeFileSync(join(out, 'report.json'), JSON.stringify(report, null, 1));
@@ -222,13 +230,14 @@ if (!p.description) problems.push('missing meta description');
 if (!p.ogImage) problems.push('missing og:image: point it to assets/og.png and run with --write-og');
 if (p.imagesWithoutAlt.length) problems.push('images without alt: ' + p.imagesWithoutAlt.join(', '));
 if (p.leftoverTemplate.length) problems.push('template placeholders left: ' + p.leftoverTemplate.join(', '));
-if (report.heavyImages.length) problems.push('images to check (over 300 KB or missing): ' + report.heavyImages.join(', ') + (report.heavyImages.some(h => /og\.(png|jpg)/.test(h) && /missing/.test(h)) ? ' (og image: run with --write-og)' : ''));
+if (report.heavyImages.length) problems.push('images to check (over 300 KB, og image over 1 MB, or missing): ' + report.heavyImages.join(', ') + (report.heavyImages.some(h => /og\.(png|jpg)/.test(h) && /missing/.test(h)) ? ' (og image: run with --write-og)' : ''));
 if (report.htmlKB > 400) problems.push(`index.html weighs ${report.htmlKB} KB: move big inline SVG or data to files, or lower the dot count`);
 if (report.noJavascriptTextLength < 200) problems.push('almost no text without JavaScript');
 if (!report.screens.desktop.sections) problems.push('no section found: use <header>, <main> with direct <section> children, and <footer>, so each section gets its screenshot');
 
 console.log(`Screenshots and report.json in ${out}`);
 if (report.ogWritten) console.log(`Open Graph image written to ${report.ogWritten}`);
+if (report.ogNote) console.log('Open Graph: ' + report.ogNote);
 console.log(problems.length ? 'Problems:\n- ' + problems.join('\n- ') : 'No problem found by the script. Now look at every screenshot.');
 if (p.toConfirm.length || p.todoLinks.length) console.log('To confirm with the user:\n- ' + [...p.toConfirm, ...p.todoLinks].join('\n- '));
 if (p.ogImage && !/^https?:/.test(p.ogImage)) console.log('Note: og:image is relative; make it absolute once the domain is known.');

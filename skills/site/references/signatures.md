@@ -45,6 +45,11 @@ Render the signature's visual on its own (a bare HTML file) and look at it: `nod
 - Format numbers in the page's language (`toLocaleString('fr-FR')`, non-breaking spaces before `€` and `%` in French).
 - Test the extremes (minimum and maximum) with `check.mjs shoot --js`: the end states are where it breaks.
 
+### Drawing or dragging (a pointer gesture)
+- Extremes to test: a tiny gesture, a long one, a fast scribble on phone, and the cleared state.
+- Drive it in `--js` with synthetic events: `el.dispatchEvent(new PointerEvent('pointerdown', { clientX: x, clientY: y, pointerId: 1, bubbles: true }))`, then `pointermove` steps and `pointerup`. Wrap `setPointerCapture` in `try` (synthetic pointers have no capture). Read positions after `scrollIntoView()`, not before.
+- Without JavaScript, show a still image of a finished gesture inside `<noscript>`.
+
 ### Scroll story
 - Content stacked in the HTML in reading order; the animation only pins and reveals it.
 - Reveal on scroll position, not only with `IntersectionObserver` (some screenshot tools never fire it), and show everything if the script fails.

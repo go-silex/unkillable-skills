@@ -32,5 +32,14 @@ Every image goes through the treatment the direction names, so mixed sources loo
 - Show credits on the page when the licence asks for it (footer line or a credits page).
 - A stand-in (a public-domain impression of the same print, a photo of a similar place) is said as such in the caption or the credits line.
 - Images drawn in code need no credits line; fonts do not either (Google Fonts are open licences).
+- The user's own work in `credits.md`: title or description, author (or `[to fill]`), "shown with the author's consent: [to confirm]" until the brain says so.
+
+## 4. The work as hero (a painting, a photo or an illustration the user gives)
+
+- **Whole and large.** Show the whole work, at its own ratio, as the largest thing on the first screen (up to the full height of the screen). Generous margins of the page's ground around it; no frame effects, no shadow.
+- **The page comes from it.** Sample its colours (the deepest tone, the paper, one accent tone) for the tokens; take the mood (calm, vertigo, solitude) for the copy and the motion.
+- **Untouched by default.** No crop, filter, overlay or animation on the work unless the user or the brain allows it. Ask in normal mode; in fast mode list "may we crop or animate the work?" to confirm. Without that yes, detail views, slow zooms and animated versions are out.
+- **Visual without touching it.** Full-bleed bands in the work's own deepest colour, shapes or washes drawn in code that echo it (a horizon line, an ink wash, a shadow), a reveal of the whole work as the page loads or scrolls (the work itself unchanged), a caption like a museum label.
+- **The signature can live around it.** If the work cannot move, the signature acts out the promise next to it (drawn in code), and says it is a demonstration.
 - Size every image for its display width; no file above 300 KB unless it is the hero.
 - Every image has alt text that says what it shows.
