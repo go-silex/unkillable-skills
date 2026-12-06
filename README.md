@@ -23,6 +23,7 @@ Daily rituals for your second brain, in every AI tool you use: Claude Code, Open
 | `draft` | Drafts an email, message or post in your voice, from what the brain knows. Never sends. |
 | `de-ai-ify` | Removes what makes a text sound AI-written, without changing what it says. |
 | `slides` | Sets up your brand kit once, then makes 16:9 HTML decks in your brand. |
+| `site` | Makes a landing page or a small site in your look from what your brain knows, around one interaction that shows your promise; checks it on desktop and phone, then publishes it on your own Cloudflare account after your yes. Needs Node and Chrome for the checks. |
 
 Skills talk in your language and follow your brain's own rules (paths, templates, naming, language of notes): see [BRAIN_CONTRACT.md](BRAIN_CONTRACT.md). They read your connected tools when your `AGENTS.md` lists them as sources of truth, and never send or write anything outside the brain without your yes.
 
@@ -99,7 +100,7 @@ Les rituels quotidiens de ton second cerveau, dans tous tes outils IA : Claude C
 - **Capturer** une idée : `capture`. **Vider l'inbox** : `inbox`.
 - **Revue de la semaine** : `weekly-review`. **Consigner une décision** : `decision`. **Te faire challenger** sur une idée avant de trancher : `challenge`.
 - **Passer le relais** à une autre conversation : `save-context`. **Fiche d'une personne** : `person`.
-- **Rédiger** un mail ou un post dans ta voix : `draft`. **Enlever l'effet IA** d'un texte : `de-ai-ify`. **Faire un deck** à ta charte : `slides`.
+- **Rédiger** un mail ou un post dans ta voix : `draft`. **Enlever l'effet IA** d'un texte : `de-ai-ify`. **Faire un deck** à ta charte : `slides`. **Faire une landing page** à ton image : `site`.
 
 **Installer** : suis le [guide rapide](INSTALL_FR.md), puis lance `brain-check` dans ton dossier de notes. Il te dit ce qui manque et te demande avant de changer quoi que ce soit. Garde `AGENTS.md` comme seul fichier d'instructions, sans `CLAUDE.md`.
 
