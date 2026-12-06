@@ -84,6 +84,7 @@ await send('Runtime.enable'); await send('Log.enable'); await send('Page.enable'
 
 if (mode === 'shoot') {
   const out = resolve(S.out || `shot-${S.width}.png`);
+  mkdirSync(dirname(out), { recursive: true });
   await open(S.width, S.height, S.width < 768, { nojs: S.nojs, wait: S.wait });
   if (S.js) { try { await ev(`(async () => { ${S.js} })()`); } catch (e) { console.error('Your --js failed: ' + e.message.split('\n')[0]); } await sleep(700); }
   const clip = S.selector
