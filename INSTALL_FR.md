@@ -61,6 +61,7 @@ Ouvre ton dossier de notes dans l'outil (le dossier qui contient ton `AGENTS.md`
 | Ranger l'inbox | `/unkillable:inbox` | `$inbox` | `/inbox` |
 | Brancher un nouvel outil (CRM, mail…) | `/unkillable:connect` | `$connect` | `/connect` |
 | Te faire challenger avant de trancher | `/unkillable:challenge` | `$challenge` | `/challenge` |
+| Faire une landing page | `/unkillable:site` | `$site` | `/site` |
 
 Tu peux aussi le dire avec tes mots : « on reprend », « on clôture », « vide mon inbox », « j'ai connecté Attio ».
 
@@ -74,6 +75,7 @@ La liste complète des skills est dans le [README](README.md).
 | `xcrun: error: invalid active developer path` (Mac) | Les outils Apple sont absents ou cassés après une mise à jour de macOS : `xcode-select --install`, puis rouvre l'outil. |
 | `Plugin "unkillable" not found in marketplace` | La première commande (`marketplace add`) a échoué ou n'a pas été lancée : relance-la, puis la seconde. |
 | Les commandes `/unkillable:` n'apparaissent pas | Ouvre une nouvelle conversation (ou redémarre l'app). |
+| `node: command not found` pendant `site` | La page est faite, mais le contrôle automatique ne tourne pas. Installe Node.js depuis nodejs.org (version LTS), puis relance. Il sert aussi à publier sur Cloudflare. |
 | `python3: command not found` pendant `slides` | Pas bloquant : le deck est fait quand même. Pour le contrôle automatique : `xcode-select --install` (Mac) ou Python depuis python.org (Windows). |
 
 ## Bon à savoir
