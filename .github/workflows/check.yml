@@ -11,14 +11,25 @@ jobs:
           persist-credentials: false
       - run: python3 scripts/check.py
       - run: python3 skills/slides/scripts/embed.py --check skills/slides/assets/sample_deck.html
-      - name: Install twice and preserve local edits on conflict
+      - name: Install, preserve local edits and reconcile a partially updated vault
         shell: bash
         run: |
-          vault=$(mktemp -d)/notes
+          work=$(mktemp -d)
+          vault="$work/notes"
           mkdir "$vault"
-          bash scripts/install-into-vault.sh "$vault"
-          bash scripts/install-into-vault.sh "$vault"
-          note="$vault/.claude/skills/capture/SKILL.md"
-          echo 'Local change' >> "$note"
-          if bash scripts/install-into-vault.sh "$vault"; then exit 1; fi
-          grep -qx 'Local change' "$note"
+          cp -R scripts skills "$work/"
+          install_skills() { bash "$work/scripts/install-into-vault.sh" "$vault"; }
+          install_skills
+          install_skills
+          skill="$vault/.claude/skills/capture"
+          echo 'Local change' >> "$skill/SKILL.md"
+          if install_skills; then exit 1; fi
+          mv "$skill" "$work/saved"
+          install_skills
+          diff -r "$work/skills/capture" "$skill"
+          grep -qx 'Local change' "$work/saved/SKILL.md"
+          echo 'New upstream instructions' >> "$work/skills/capture/SKILL.md"
+          cp "$work/skills/capture/SKILL.md" "$skill/"
+          install_skills
+          diff -r "$work/skills/capture" "$vault/.agents/skills/capture"
+          diff -r "$work/skills/capture" "$skill"

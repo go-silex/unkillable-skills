@@ -106,12 +106,10 @@ try:
             expected = baselines.get(skill.name)
             if exists(dest):
                 current = digest(dest)
-                if current != (expected or source_hashes[skill.name]):
+                if current != source_hashes[skill.name] and current != expected:
                     fail(f"Unmanaged or locally changed skill, not overwriting: {dest}. Move it aside or reconcile it manually.")
                 if current != source_hashes[skill.name]:
                     updates.append((skill, dest, current))
-            elif expected:
-                fail(f"Previously installed skill is missing: {dest}")
             else:
                 updates.append((skill, dest, None))
 
