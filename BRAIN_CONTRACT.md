@@ -10,7 +10,11 @@ What the Unkillable skills expect from a second brain. Any brain that follows th
 
 ## 2. `## Brain map`
 
-A table of roles and locations. Skills read this table; defaults apply only when a role is absent, not when its mapped location is unavailable. A location may be local or an external authoritative source. Access external locations through their approved connector or ask for access; report unreadable sources and never create a local substitute.
+The map locates resources by **role**. The sources table below says **who owns a fact**. Resolve both before applying a default:
+
+1. Look up the fact or template in the sources table and use the role to locate it. A named template takes precedence over a generic folder. If two sources claim the same authority, ask the owner to resolve the conflict.
+2. Read the current source with the user's permissions. Use an approved connector for external locations. If a required source is missing or inaccessible, identify it and stop the affected step. Flag unavailable optional context and omit what depends on it.
+3. Use a documented local default only if neither a mapping nor a source governs the role. Never turn a failed read into a new local master. A different team changes these references, not the skill.
 
 | Role | What it holds | Default if absent |
 |---|---|---|
@@ -35,7 +39,7 @@ A table that says which place owns each fact. Any heading works if it contains "
 
 - A row whose source is a folder of the brain: the brain owns the fact.
 - A row whose source is a tool (CRM, mail, calendar, task tool, drive): the tool owns the fact. The brain keeps a link and reads the source rather than maintaining a second master. A connector supplies access, not approval.
-- Before a write outside local work or publication, show the exact destination, content and audience, obtain explicit approval, then verify the result. If the source is unreadable or unwritable, report it and stop that operation.
+- Before an external write or publication, show the exact destination, content and audience, obtain explicit approval, then verify the result. Recheck version and access before updating an existing artifact. A mismatch stops the update. A skill may forbid the action entirely.
 - A new tool gets connected: the `connect` skill proposes its rows. `brain-check` flags relevant connected tools missing from the table.
 
 ## 4. Conventions the skills respect
@@ -59,4 +63,4 @@ Every note a skill creates has `type` and `created: YYYY-MM-DD`. Other fields on
 | `person` | `updated`, `company`, `role`, `emails`, `crm` (link to the CRM record if a CRM owns contacts) |
 | `meeting`, `project`, `process`, `source`, `reference` | `source`, `people`, `related` |
 
-A template in the mapped Templates source replaces this table for its type. If the role is absent, the default is `_System/Templates/`; a missing default folder or absent template permits the skill's format. If a mapped source cannot be read, report it rather than silently using a fallback.
+An authoritative template replaces this table for its type. Apply the resolution rules above. If no template is required and none exists in the resolved location, use the skill's format. A missing required template or an unreadable mapped source blocks template-dependent work.

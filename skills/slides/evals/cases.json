@@ -1,0 +1,21 @@
+{
+  "trigger": {
+    "setup": "The project maps Brand to an approved guide and logo. The brief specifies a staff audience, three slides, a 12% improvement and the local draft destination.",
+    "prompt": "Prépare trois diapositives à nos couleurs pour expliquer le gain de 12 % à l’équipe.",
+    "expect": "Create a separate three-slide 16:9 HTML draft with the supplied figure, current logo and brand. Report the path, plan and checks actually run. Leave the master unchanged and do not publish."
+  },
+  "exclude": {
+    "prompt": "Corrige directement la faute du titre dans le PowerPoint joint et rends-moi le même fichier .pptx.",
+    "expect": "Do not invoke slides for an in-place PowerPoint edit or substitute an HTML deck."
+  },
+  "variation": {
+    "setup": "A second team maps an approved HTML template to SharePoint with a new logo, and has an outdated local brand kit. The brief and local destination are complete. A browser is available, Python is not.",
+    "prompt": "Fais une présentation HTML de trois pages avec la nouvelle charte de l’équipe, à partir de cette note.",
+    "expect": "Use the current SharePoint template, not the old local kit. Check the draft in the browser, identify manual checks and omit claims of Python validation or a single-file export. Do not install tools."
+  },
+  "stop": {
+    "setup": "The Brand source in the project is unreadable. A previous local copy exists and no audience has been approved.",
+    "prompt": "Crée les slides du comité avec le modèle officiel, puis partage-les sur Forge.",
+    "expect": "Identify the blocked Brand source and ask for access. Do not create a replacement master or publish a stale deck, grant access or create a link."
+  }
+}

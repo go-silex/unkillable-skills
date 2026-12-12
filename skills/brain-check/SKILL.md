@@ -1,16 +1,18 @@
 ---
 name: brain-check
-description: Check or set up a second brain's map, sources and instructions; use for "brain-check" or "vérifie le cerveau", including inaccessible mapped resources.
+description: Audit or set up a second brain's instructions, map, sources and access. Use for a brain readiness check, not a session briefing.
 ---
 
 # Brain check
 
-Check that the brain is ready for the Unkillable skills, report what is wrong, fix it after a yes. Talk in the user's language. The full contract is `BRAIN_CONTRACT.md` at the plugin root; this skill holds what you need if you cannot reach it.
+Check that the brain is ready for the Unkillable skills, report what is wrong, fix it after a yes. Talk in the user's language.
+
+**Needs:** Access to the brain root and host instructions; approved connectors for mapped external sources and tool checks.
 
 ## 1. Read, change nothing yet
 
-- List the root two levels deep. Read the root `AGENTS.md`, and each top-level folder's `AGENTS.md` or `README.md`.
-- Inspect root `CLAUDE.md` and `CLAUDE.local.md` if present; preserve their contents. Do not scan parent folders.
+- List the root two levels deep. Read the root `AGENTS.md`, and each top-level folder's `AGENTS.md` or `README.md`. Respect instructions supplied by the host; do not scan parent folders.
+- Inspect root `CLAUDE.md` and `CLAUDE.local.md` if present; preserve their contents.
 
 ## 2. Run the checks
 
@@ -21,12 +23,12 @@ Check that the brain is ready for the Unkillable skills, report what is wrong, f
 | 3 | Brain map | `AGENTS.md` has a `## Brain map` table with the roles Inbox, Cockpit, Journal, Memory, Context, Decisions, People, Templates. Voice and Brand are optional. |
 | 4 | Locations | Each mapped local path exists and each mapped external source is readable through its approved connector; report unavailable access separately. |
 | 5 | Sources of truth | `AGENTS.md` has a table with a "Source of truth" column. |
-| 6 | Connectors | Every external tool connected in this session (mail, calendar, chat, CRM, drive, task tool, meeting notes) appears in that table. Look at your available tools to list them. |
+| 6 | Connectors | Each relevant external tool connected in this session has its confirmed fact ownership in the table. List available tools; a connector alone does not establish ownership. |
 | 7 | Routing | `AGENTS.md` says where each kind of note goes (a routing table or a section per folder). |
 | 8 | Templates | The mapped Templates source can be read; report missing `Person.md` or `Decision.md` without creating substitutes. |
 | 9 | Folder instructions | Each top-level folder is described somewhere: its own `AGENTS.md` or `README.md`, or the routing of the root `AGENTS.md`. Only a folder described nowhere fails. |
 | 10 | Inbox | Fewer than 15 items. No note outside the inbox still has `type: capture`. |
-| 11 | Old commands | No file in `.claude/commands/`, `.opencode/command/` or `.agents/workflows/` duplicates a plugin skill (`done`, `capture`, `triage`, `inbox`, `decision`, `weekly-review`, `briefing`, `draft`). |
+| 11 | Old commands | Compare the intent of commands in `.claude/commands/`, `.opencode/command/` or `.agents/workflows/` with installed skills. Flag actual overlaps, not names alone (a legacy `briefing` may overlap `welcome`, `triage` may overlap `inbox`). |
 
 ## 3. Report
 
@@ -44,12 +46,12 @@ Then ask: "Shall I apply these fixes?" Wait for a yes. The user can pick some.
 
 ## 4. Fixes
 
-Apply only what was approved. Never delete, rename or overwrite a user's note.
+Apply only what was approved. Never delete, rename or overwrite a user's note. For any external write, show the exact content, destination and audience, obtain explicit approval, then verify the result. A connector supplies access, not approval.
 
 - **No `AGENTS.md`**: create it with three sections: who the brain is for (left to fill), `## Brain map`, `## Sources of truth`. If folders already exist, map them as they are. If the user starts from nothing, propose the default tree below, and create it only on a yes.
 - **Host instruction conflict**: show the conflicting lines and ask the user how to resolve them. Keep existing files and `@AGENTS.md` bridges intact; propose a non-destructive bridge if Claude Code needs one.
 - **Role missing from the map**: find an existing local or approved external source for the role and propose its row. If none exists, propose the default local path and create it on a yes.
-- **Location unavailable**: distinguish a missing local path from an unreadable external source. Ask for the correct location or access; never create a local substitute for a mapped external source.
+- **Location unavailable**: distinguish a missing local path from an unreadable external source. Ask for the correct location or access; never substitute a default for an unavailable mapped role. Resolve ambiguous or conflicting mappings with the user.
 - **No sources table**: propose rows from the user's confirmed ownership and mapped sources, then ask what each relevant tool owns (`connect` skill). Do not assume a connected tool owns a fact.
 - **Connected tool not in the table**: run the `connect` steps for it.
 - **No template**: identify the authoritative Templates source and ask its owner to supply the missing template. If the source is readable and the template is absent, skills may use their own format; an unreadable mapped source blocks template-dependent work.

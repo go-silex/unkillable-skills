@@ -10,6 +10,8 @@ Le plugin ajoute à ton outil IA les rituels de ton second cerveau : vider l'inb
   - **Windows** : installe **Git for Windows** depuis [git-scm.com/downloads/win](https://git-scm.com/downloads/win), options par défaut, en gardant cochée l'option qui ajoute Git au PATH.
   - Puis ferme et rouvre ton outil pour qu'il voie Git.
 
+**Après l’installation**, aucun des 15 skills n’exige Node.js, Python ou Bash pour suivre sa procédure principale. La ligne `Needs` de chacun indique les accès et outils nécessaires. Pour `slides`, un navigateur sert à relire le résultat. Le contrôle automatique et l’export en un seul fichier utilisent Python 3.8+ sans paquet tiers. Vérifie `python3 --version` ou `py -3 --version` sous Windows dans l’environnement de ton assistant. Si Python manque, tu peux conserver le brouillon HTML et le vérifier manuellement.
+
 ## 1. Installer, selon ton outil
 
 ### Claude Code (app desktop ou terminal)
@@ -85,10 +87,10 @@ La liste complète des skills est dans le [README](README.md).
 | `xcrun: error: invalid active developer path` (Mac) | Les outils Apple sont absents ou cassés après une mise à jour de macOS : `xcode-select --install`, puis rouvre l'outil. |
 | `Plugin "unkillable" not found in marketplace` | La première commande (`marketplace add`) a échoué ou n'a pas été lancée : relance-la, puis la seconde. |
 | Les commandes `/unkillable:` n'apparaissent pas | Ouvre une nouvelle conversation (ou redémarre l'app). |
-| `python3: command not found` pendant `slides` | Pas bloquant : le deck est fait quand même. Pour le contrôle automatique : `xcode-select --install` (Mac) ou Python depuis python.org (Windows). |
+| `python3: command not found` pendant `slides` | Demande la vérification manuelle du brouillon. Pour un export monofichier, utilise un environnement autorisé avec Python 3.8+. |
 
 ## Bon à savoir
 
-- `welcome`, `person` et `connect` lisent ton agenda, tes mails ou ton CRM seulement si ces outils sont **connectés** à ton IA (dans l'app Claude : Paramètres, Connecteurs). Sans connecteur, ils travaillent avec ton cerveau seul.
+- `connect` déclare le rôle d’un outil déjà connecté. Si une source obligatoire est inaccessible, rétablis l’accès : une copie locale ne la remplace pas. Une source facultative absente peut être signalée et omise.
 - Conserve tes règles dans `AGENTS.md` et vérifie que l’outil les a chargées. Si plusieurs fichiers d’instructions coexistent, examine-les avant de changer ton installation.
 - L’accès à un outil ne vaut pas autorisation d’écrire. Vérifie le résultat et la destination avant d’approuver un envoi ou une publication.

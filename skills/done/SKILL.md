@@ -7,12 +7,15 @@ description: Close a session with a local journal entry, confirmed decisions and
 
 Leave a clean trace of this session in the brain. Local only: nothing is sent anywhere. Talk in the user's language; write content in the language `AGENTS.md` sets.
 
+**Needs:** This conversation, local Journal and Memory access, local Decisions access for confirmed decisions, and access to any mapped Templates source.
+
 ## Find your way
 
 Read the root `AGENTS.md` first; it wins over this skill on everything it states.
 
 - Paths come from its `## Brain map`. For a role missing from the map only: Journal `00_COCKPIT/Journal.md`, Memory `_System/MEMORY.md`, Decisions `00_COCKPIT/Decisions/`, Inbox `00_IMPORT/`. If the local journal does not exist, create it with the header `# Journal`. This ritual stays local: if any destination is external, report it and stop rather than writing there.
-- If the mapped Templates source holds `Journal_Entry.md`, use its format instead of the one below. If that source is unreadable, report it and stop; never create a local substitute.
+- If the mapped Templates source holds `Journal_Entry.md`, use its format instead of the one below. If Templates is absent from the map, use `_System/Templates/`; a missing default folder or template permits the format below. If a mapped source is unreadable, report it and stop; never create a local substitute.
+- Use source-of-truth rows for fact ownership and the Brain map for roles. If a required mapped destination is unreadable, external, or conflicts with the owning source, report it and stop the affected write; ask about ambiguous ownership. Never replace an unavailable source with local data.
 
 ## 1. Spot the important decisions
 
@@ -29,7 +32,7 @@ It looks like you decided:
 Shall I log them in the decisions? (yes / which ones / no)
 ```
 
-On a yes, write them with the `decision` skill's format and rules (note, decisions log, memory line). If none is important, skip this step silently.
+On a yes, record each confirmed decision by subject: update its current state, prepend a dated history line without rewriting history, add its decisions log line and recent memory line. Follow the mapped decision template if present. Check all three destinations and report incomplete writes. If none is important, skip this step silently.
 
 ## 2. Sum up the session
 
@@ -63,7 +66,7 @@ If nothing substantial happened, say "Nothing to log" and stop.
 ```
 
 - Omit an empty section. Several sessions the same day: add ` (2)`, ` (3)` after the date.
-- **Insert, never rewrite.** Insert the entry right after the header block (before the first `## ` entry) with a targeted edit. Never rewrite the whole file from what you read: that is how a journal gets truncated. After the edit, check the file is longer than before.
+- **Insert, never rewrite.** Insert the entry right after the header block (before the first `## ` entry) with a targeted edit. Check the entry is present and the prior entries remain intact. If insertion fails, report it and do not claim the session was logged.
 
 ## 4. Update the memory
 
@@ -71,7 +74,7 @@ If nothing substantial happened, say "Nothing to log" and stop.
 - `## Next steps`: replace with the current next steps.
 - `## Recent decisions`: already updated in step 1; keep the 10 most recent.
 
-Create a missing section rather than reshaping the file.
+Create a missing section rather than reshaping the file. Check the changed sections reflect this session and unrelated sections remain intact; report any failed or blocked write.
 
 ## 5. Close
 

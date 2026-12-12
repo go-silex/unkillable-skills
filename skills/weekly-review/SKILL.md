@@ -1,18 +1,22 @@
 ---
 name: weekly-review
-description: Review the week's progress, obstacles and priorities, then offer brain hygiene; use for "weekly review" or "bilan de la semaine".
+description: Review the week's business progress and priorities, then offer brain hygiene; not a session briefing or a client recap for posting.
 ---
 
 # Weekly review
 
-Step back on the week, leader to leader, then keep the brain clean. Talk in the user's language; content in the language `AGENTS.md` sets.
+Step back on the week, leader to leader, then offer to keep the brain clean. Talk in the user's language; content in the language `AGENTS.md` sets.
+
+**Needs:** Brain instructions, the week's authoritative sources and review destination, plus approved connectors where those sources are external.
 
 ## Find your way
 
 Read the root `AGENTS.md` first; it wins over this skill on everything it states (review day, folders, confidentiality).
 
 - Paths from its `## Brain map`: Cockpit, Journal, Memory, Context, Decisions, Inbox. For a role missing from the map only: `00_COCKPIT/`, `00_COCKPIT/Journal.md`, `_System/MEMORY.md`, `_System/Context.md`, `00_COCKPIT/Decisions/`, `00_IMPORT/`.
+- Resolve business facts using the sources-of-truth rows and note roles using the Brain map; confirm ambiguous or conflicting ownership with the user. Defaults apply only to absent roles without a governing source.
 - Reviews go to `<Cockpit>/Reviews/` unless `AGENTS.md` names another place. If the mapped Templates source holds `Weekly_Review.md`, use it; if that source is unreadable, report it and stop rather than create a substitute.
+- Report unreadable mapped or authoritative sources and ask for access, never substitute local copies. Missing required evidence blocks the affected conclusion or write; flag and omit optional unavailable context.
 - Before a write outside local work, show the exact destination, content and audience, obtain explicit approval, and verify the result.
 - No review day set in `AGENTS.md`: after the first review, ask which day suits the user and offer to write it in `AGENTS.md`.
 
@@ -20,7 +24,7 @@ Read the root `AGENTS.md` first; it wins over this skill on everything it states
 
 1. Read Context (priorities) and Memory (where things stand).
 2. Read the journal entries of the last 7 days, the decisions log of the week, and the notes modified in the last 7 days. Read the notes, not only their titles.
-3. If a calendar is connected and listed as a source of truth: the week's meetings, and next week's big ones.
+3. Read the authoritative calendar for the week's meetings and next week's big ones when available. Mark the calendar context unavailable if it cannot be read.
 4. Find: what really moved, what is stuck and why, what drifts without anyone looking.
 
 Write `<Reviews>/YYYY-Www.md` (add to it if it exists):
@@ -61,7 +65,7 @@ Ask: "Shall I do the hygiene pass?" If yes:
 5. Folder instructions: a folder that changed a lot gets a proposed update to its `AGENTS.md` or `README.md`.
 6. Context: something structural changed (offer, big project, pivot): propose the change, wait for a yes.
 
-Add a line at the end of the review: `Hygiene: <n> notes filed, <n> links, memory updated`.
+Add a line at the end of the review recording the hygiene actually completed, including counts and any pending updates. Apply the external-write approval and verification gate to each affected destination.
 
 ## Rules
 

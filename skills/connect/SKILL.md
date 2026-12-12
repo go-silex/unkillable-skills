@@ -1,16 +1,19 @@
 ---
 name: connect
-description: Register a tool and its authoritative facts in the brain's sources table; use for "connect", "nouveau connecteur", or a missing source.
+description: Define which source owns a type of business fact in a brain when a team adopts, changes or drops an app or shared workspace. Not a general audit or connector installation.
 ---
 
 # Connect a tool
 
-A tool the brain does not know about creates two truths. Register it so every skill reads the tool for what it owns, and stops copying it. Talk in the user's language. Content in the language `AGENTS.md` sets.
+Settle which source owns each business fact and record it in the brain when a team adopts, changes or drops an app or shared workspace. Talk in the user's language. Content in the language `AGENTS.md` sets.
+
+**Needs:** Brain instructions, the user's ownership decisions, and an approved connector for the optional test read.
 
 ## 1. Identify the tool
 
-- Which tool, and which account if there are several (for example two Gmail accounts, one per company).
-- Is a connector available in this session? Try one harmless read (list one record, one event, one thread). Say whether it works. If no connector exists, the tool can still be registered: skills will then give the user what to update by hand.
+- Read the root `AGENTS.md`, including the Brain map, sources table, routing and confidentiality rules. Resolve ambiguous or conflicting ownership with the user.
+- Identify the tool or workspace and confirm the account with the user if there are several.
+- If an approved connector is available and the account is confirmed, optionally test one harmless read and say whether it works. Do not read an account while the choice is unresolved. A source can be registered without a connector; explain what the user must update by hand.
 
 ## 2. Settle what it owns
 
@@ -30,7 +33,7 @@ Ask one grouped question: "Does <tool> own <facts>? Does anything else it holds 
 
 ## 3. Update the brain
 
-Show the changes, apply on a yes:
+Show the exact changes and destinations, apply on a yes. For an external destination, also show the audience and obtain explicit approval of content, destination and audience. Verify all approved brain changes against the intended source and routing rows before reporting. If a mapped destination is unreadable or unwritable, report it and stop that update; do not substitute a local folder.
 
 1. **Sources of truth** table in the root `AGENTS.md` (any heading containing "truth" or "Sources"): one row per fact the tool owns, in the table's existing columns. If the table has an `Owner` column, use its external value (often `externe` or `external`). If the table is missing, create `## Sources of truth` with `Fact | Source of truth | Does not count`.
 2. **Overlaps**: if a brain role covers the same thing (People and a CRM), add one line to that folder's `AGENTS.md` or `README.md`: what the tool owns, what the note keeps, and the field that links them (for example `crm:` in the person frontmatter).
@@ -43,9 +46,9 @@ Three lines at most: rows added, what changes in practice ("`person` will now of
 
 ## Disconnect
 
-The user drops a tool: mark its rows "(disconnected YYYY-MM-DD)" and ask what owns those facts now. Never delete the rows silently.
+The user drops a tool: show the proposed rows marked "(disconnected YYYY-MM-DD)" and their destination, obtain approval, apply and verify the changes, then ask what owns those facts now. Apply the external-write gate above when applicable. Never delete the rows silently.
 
 ## Rules
 
-- Never copy data from the tool into the brain while registering it.
+- Never copy records or other data from the tool into the brain while registering it.
 - Never write into the tool here. This skill only reads, to test.

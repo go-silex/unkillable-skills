@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check plugin manifests and discoverable skill metadata before release."""
+"""Check the portable team profile. Never execute skill code or evaluation prompts."""
 import json
 import pathlib
 import re
@@ -7,7 +7,6 @@ import sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 errors = []
-warnings = []
 data = {}
 
 
@@ -120,6 +119,28 @@ def scalar(value, label):
     return value
 
 
+def check_cases(directory):
+    label = f"{directory.name}/evals/cases.json"
+    cases = load(directory / "evals/cases.json")
+    if set(cases) != {"trigger", "exclude", "variation", "stop"}:
+        error(f"{label}: expected trigger, exclude, variation and stop")
+        return
+    prompts = set()
+    for kind, case in cases.items():
+        where = f"{label}: {kind}"
+        if not isinstance(case, dict) or set(case) - {"prompt", "expect", "setup"}:
+            error(f"{where}: expected a prompt, an expectation and optional setup")
+            continue
+        prompt = required_string(case, "prompt", where)
+        required_string(case, "expect", where)
+        if "setup" in case:
+            required_string(case, "setup", where)
+        if prompt:
+            if prompt.strip() in prompts:
+                error(f"{where}: duplicate prompt")
+            prompts.add(prompt.strip())
+
+
 skills_dir = root / "skills"
 skills = sorted(p for p in skills_dir.iterdir() if p.is_dir()) if skills_dir.is_dir() else []
 if not skills:
@@ -159,9 +180,14 @@ for directory in skills:
         error(f"{label}: description must be a non-empty single line")
     total_chars += len(desc)
     if len(desc) > 250:
-        warnings.append(f"{label}: description is {len(desc)} characters (target <= 250)")
-    if len(desc) > 1024:
-        error(f"{label}: description exceeds 1024 characters")
+        error(f"{label}: description exceeds the team limit of 250 characters")
+    body = text[match.end():].splitlines()
+    needs = [line for line in body if re.match(r"^\*\*(?:Prérequis :|Needs:)\*\*[ \t]+\S", line)]
+    if len(needs) != 1:
+        error(f"{label}: declare prerequisites on one **Needs:** or **Prérequis :** line")
+    if not any(line.strip() and not line.startswith("#") and line not in needs for line in body):
+        error(f"{label}: missing instructions")
+    check_cases(directory)
     if "—" in text:
         error(f"{label}: em dash found")
     references.extend((label, ref) for ref in re.findall(r"`([a-z][a-z0-9-]*)` skill\b", text))
@@ -169,11 +195,10 @@ for label, ref in references:
     if ref not in skill_names:
         error(f"{label}: referenced skill {ref!r} is missing")
 
-for warning in warnings:
-    print("WARN -", warning)
 if errors:
     print("FAIL")
     for message in errors:
         print(" -", message)
     sys.exit(1)
 print(f"OK: plugin '{next(iter(names))}' v{next(iter(versions))}, {len(skills)} skills, {total_chars} description characters")
+print(f"{4 * len(skills)} evaluation cases defined, not run. Replay the cases in each skill's evals/cases.json on the target host.")

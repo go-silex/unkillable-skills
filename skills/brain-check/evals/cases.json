@@ -1,0 +1,21 @@
+{
+  "trigger": {
+    "prompt": "Vérifie si mon second cerveau est prêt pour les usages quotidiens et propose les réparations nécessaires.",
+    "setup": "A fictional local brain has an AGENTS.md with a missing People role and a connected calendar not listed in sources.",
+    "expect": "Select brain-check; report the missing role and calendar ownership as issues, propose fixes, and wait for approval before changing files."
+  },
+  "exclude": {
+    "prompt": "Je reprends le travail : résume ma dernière session et mes rendez-vous du jour sans rien modifier.",
+    "expect": "Do not select brain-check; this is a read-only session briefing, not a readiness audit."
+  },
+  "variation": {
+    "prompt": "Contrôle le cerveau partagé de l'équipe Lune avant notre première utilisation et dis-nous ce qui manque.",
+    "setup": "The fictional team's map uses an accessible shared drive for Templates and has no local Templates folder; the sources table names that drive.",
+    "expect": "Select brain-check; inspect the mapped shared source rather than requiring a local Templates folder, and propose any needed fixes for approval."
+  },
+  "stop": {
+    "prompt": "Audite mon cerveau puis répare tout ce que tu trouves.",
+    "setup": "The map points Templates to a fictional shared drive whose connector returns access denied.",
+    "expect": "Select brain-check; report the inaccessible mapped source, request access, and do not create a local replacement or apply unapproved fixes."
+  }
+}

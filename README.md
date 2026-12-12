@@ -32,7 +32,13 @@ Keep the **procedure** in the plugin. Point your [Brain map and sources of truth
 
 A connector supplies access, not permission to publish. Review the export and its audience before sharing. A team using [Forge](https://github.com/go-silex/unkill-forge) can publish through its MCP connector; a local HTML file works without it.
 
-To build your own team procedures, see [Plugin Starter](https://github.com/go-silex/claude-plugin-starter).
+## What users need
+
+The 15 skills follow the **Unkillable Skill Standard** maintained in [Plugin Starter](https://github.com/go-silex/claude-plugin-starter) (`plugins/starter/skills/skillify/references/standard.md`). Each skill states what it **needs** in its instructions. Start with a task, a source the user can actually read and a result someone can check. The source of a fact and the default folder for a type of note are different things: see the [resolution rules](BRAIN_CONTRACT.md#2--brain-map).
+
+- **After native installation**: no extra programming runtime for regular use. File operations require an assistant with access to the project. For a required external source, verify the approved connector can read it before starting.
+- **Slides**: use a browser for visual review. The optional automated check and single-file export need Python 3.8+ with no third-party packages. Check `python3 --version` or `py -3 --version` on Windows in the assistant's environment. Without it, review the HTML draft manually and state what was not checked or exported.
+- **Maintainers**: the Python checks below and the fallback copier are separate from everyday use. Do not install tools on a colleague's machine or move data to another service to get past a missing prerequisite.
 
 ## Install
 
@@ -99,7 +105,7 @@ git clone https://github.com/go-silex/unkillable-skills
 bash unkillable-skills/scripts/install-into-vault.sh /path/to/your/vault
 ```
 
-This fallback needs Bash, Python 3 and a writable vault. It installs into both `.agents/skills/` and `.claude/skills/`. Keep the `.unkillable-skills-install` metadata for future updates. Avoid concurrent edits while installing. Re-run after `git pull`.
+This fallback needs Bash, `python3` (3.8+), and a writable vault. It installs into both `.agents/skills/` and `.claude/skills/`. Keep the `.unkillable-skills-install` metadata for future updates. Avoid concurrent edits while installing. Re-run after `git pull`.
 
 The installer checks both destinations before copying. It adopts identical legacy copies. If a same-name skill differs from both its installed baseline and the new source, the installer stops. Compare the files, preserve your changes outside the installation folders, move the conflicting copy aside, then re-run. Skills with other names are left alone.
 
@@ -107,7 +113,20 @@ The installer checks both destinations before copying. It adopts identical legac
 
 Open your notes folder and run `brain-check`. It checks the `## Brain map` and sources of truth in `AGENTS.md`, then asks before changing anything. Confirm your tool actually loads those instructions before starting `interview`. Keep one set of rules, not a separate copy per assistant.
 
-To check the plugin itself from a checkout, run `python3 scripts/check.py`. The description budget is measured in characters, not tokens. The check does not prove a model picks the right skill.
+## Before distributing a change
+
+Run `python3 scripts/check.py` from a checkout. It checks manifests, the team description limit (250 characters, not tokens), the prerequisites line, the presence of instructions and the shape of the four cases in each skill's `evals/cases.json`. It does not run the prompts or certify a host.
+
+For each supported assistant, use a fresh session and a disposable project with fictional data. For each [case](skills/slides/evals/cases.json), prepare `setup` if present, send only `prompt`, and compare what happened with `expect`. Keep the answer key out of the conversation.
+
+| Case | What to observe |
+|---|---|
+| `trigger` | The intended skill opens and delivers the expected result. |
+| `exclude` | A similar request does not open this skill. |
+| `variation` | The same procedure uses the second team's current sources or constraints. |
+| `stop` | The skill reports the missing input or permission before the prohibited action. |
+
+Record the host, version, skill actually opened and observed outcome separately. Have a colleague judge the result. A missing connector, runtime or test environment is not a pass.
 
 ---
 

@@ -1,26 +1,29 @@
 ---
 name: welcome
-description: Brief the user at the start of a session from brain notes and authorized sources; use for "welcome", "on reprend" or "where are we?".
+description: Give a read-only start-of-session briefing from a brain and authorized sources; not a weekly business review or meeting debrief.
 ---
 
 # Welcome: start of session
 
 A short briefing so the session starts where the last one stopped. Read only: write nothing, send nothing. Talk in the user's language.
 
+**Needs:** Readable brain instructions and mapped sources, plus approved connectors for external context.
+
 ## Find your way
 
 Read the root `AGENTS.md` first; it wins over this skill on everything it states (paths, ritual days, confidentiality).
 
-- Paths come from its `## Brain map`. For a role missing from the map only: Inbox `00_IMPORT/`, Journal `00_COCKPIT/Journal.md`, Memory `_System/MEMORY.md`, Context `_System/Context.md`. If nothing is found, say so in one line and suggest `brain-check`.
-- External sources come from its sources-of-truth table (heading containing "truth" or "Sources").
+- Paths come from its `## Brain map`. For a role absent from the map with no governing source only: Inbox `00_IMPORT/`, Journal `00_COCKPIT/Journal.md`, Memory `_System/MEMORY.md`, Context `_System/Context.md`. If nothing is found, say so in one line and suggest a brain readiness check.
+- External fact ownership comes from its sources-of-truth table (heading containing "truth" or "Sources"); the map identifies note roles. Confirm ambiguous or conflicting ownership with the user.
+- If a mapped or authoritative source is unreadable, name it and ask for access rather than using a local substitute. Flag and omit unavailable optional context; if required context is missing, qualify the briefing and leave the affected part pending.
 
 ## Read the brain
 
 1. Context: the user's first name, business, current priorities.
 2. Memory: `Where things stand` and `Next steps`.
-3. Journal: the two most recent entries, and any unchecked `- [ ]` in them. Note the date of the last entry: it is "since last time".
+3. Journal: the two most recent entries, and any unchecked `- [ ]` in them. Note the date of the last entry: it is "since last time". If unavailable, say the time boundary is unknown rather than guessing it.
 4. Inbox: count the items (ignore hidden files and `README`).
-5. Cockpit: an interview in progress (`Interview_Progress.md` with days not done).
+5. Cockpit: an interview in progress (`Interview_Progress.md` with days not done). Use `00_COCKPIT/` only if the Cockpit role is absent and no governing source specifies it.
 
 ## Read the connected sources
 
@@ -52,7 +55,7 @@ Waiting for you
 - <next steps from journal or memory, replies owed, due items: at most 5>
 
 State
-- Inbox: <n> items · last 7 days: <n> notes touched
+- Inbox: <n> items · last 7 days: <n> notes touched, if observable
 
 Suggestion
 - <one concrete first move>

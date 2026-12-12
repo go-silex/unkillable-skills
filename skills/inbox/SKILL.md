@@ -5,7 +5,9 @@ description: Triage and file captured brain inbox notes using the user's routing
 
 # Inbox: empty the inbox
 
-File every captured item in the right place, linked, so the brain does not rot. Talk in the user's language; content in the language `AGENTS.md` sets.
+File captured items without losing their content. Talk in the user's language; content in the language `AGENTS.md` sets.
+
+**Needs:** Read access to the Inbox, routing and relevant sources of truth, plus write access to approved destinations and any mapped Templates source.
 
 ## Find your way
 
@@ -14,7 +16,8 @@ Read the root `AGENTS.md` first; it wins over this skill on everything it states
 - Inbox path: its `## Brain map`, role Inbox (default `00_IMPORT/` only if the map has none).
 - Destinations: its routing (a table "If it is… / It goes to…" or a section per folder), then the `AGENTS.md` or `README.md` of the destination folder. Never guess a destination.
 - Sources of truth: if a tool owns a fact, propose it there, not as a second master. Show the exact destination, content and audience, obtain explicit approval, and verify the write before archiving the capture. A connector is not approval.
-- Templates: follow the mapped Templates source for the note type. If that source is unreadable, report it and leave template-dependent items in the inbox, not in a local substitute.
+- Templates: follow the mapped Templates source for the note type. If the role is absent, use `_System/Templates/`; a missing default folder or template permits the format below. If a mapped source is unreadable, report it and leave template-dependent items in the inbox.
+- Use Brain map locations by role and source-of-truth rows by fact. If a mapped source is unavailable or ownership or routing conflicts, leave affected items untouched and ask for access or clarification; do not substitute a local copy or another owner.
 - Confidentiality rules of `AGENTS.md` apply to where things go.
 
 ## 1. Read and plan
@@ -36,7 +39,7 @@ Read the root `AGENTS.md` first; it wins over this skill on everything it states
 Shall I file them? (yes / numbers to change / no)
 ```
 
-Act only after the yes. The user may correct some lines: apply the corrections, then file. Skip the wait only if the user said so in the request ("trie sans me demander", "go ahead").
+Act only after the yes. The user may correct some lines: apply the corrections, then file. Skip the plan confirmation only if the user said so in the request ("trie sans me demander", "go ahead"). Approval of an external write still requires its exact content, destination and audience.
 
 ## 3. File
 
@@ -47,8 +50,8 @@ For each approved line:
 - **Links**: `[[links]]` to existing notes (people, projects, clients), checked for real.
 - **Merge**: add the content to the existing note under a dated line, then move the capture to the archive folder (or ask if there is none). Never delete.
 - **Task**: `- [ ]` in the project note or the cockpit, or in the task tool if it owns tasks; then archive the capture.
-- **Person mentioned with new information**: update their note (`person` skill rules).
-- **Decision**: a decision captured is still to confirm; ask, then use the `decision` skill.
+- **Person mentioned with new information**: update their existing note only with sourced facts and according to its template and fact ownership.
+- **Decision**: ask for confirmation before recording the choice and its dated history; unconfirmed choices stay in the inbox.
 - **Unclassifiable or too thin**: leaves the inbox untouched (keeps `type: capture`).
 
 | The note is | `type` |
@@ -65,7 +68,8 @@ The brain's own conventions file or templates win over this table.
 
 ## 4. End check and report
 
-- No note outside the inbox still has `type: capture` or `status: to-file`. Fix any you meet and say so.
+- For each item, confirm the destination contains all source content and metadata that still applies before archiving or moving it. If a write or verification fails, retain the original in the inbox and report the partial result. Do not overwrite an existing note on a name collision.
+- For each filed note, check its final type and removal of `status: to-file`; preserve `created` and applicable metadata.
 - Report: `<n> filed` (title → destination, one line each), `<n> links`, `<n> people updated`, `<n> left in the inbox and why`.
 
 ## Rules

@@ -7,9 +7,11 @@ description: Create a branded 16:9 HTML slide deck from a brief, notes or a refe
 
 Build an HTML deck in the audience's language; talk to the user in theirs. The supplied chassis provides a 1920 × 1080 stage, navigation and print layout. Preserve `assets/chassis.html`, `assets/sample_deck.html` and their visual design.
 
+**Needs:** A brief, current brand source and separate draft destination. A browser is needed for visual approval. Python 3.8+ (standard library only) is optional for drafting; the supplied automated check and single-file export require it. Publication requires an approved connector and a separate decision.
+
 ## 1. Find the current source
 
-Read the root `AGENTS.md` if present. Resolve the Brand role in `## Brain map` and check the sources-of-truth table for the template owner and current location. If no Brand role is mapped, look for an existing personal kit in `_System/Brand/`. A mapped Drive, SharePoint or business tool takes precedence over a local default. Read the selected sources afresh for each deck. If access fails, name the unreadable source and ask for access. If several brands could apply and the routing is unclear, ask which one.
+Follow the project instructions, including the root `AGENTS.md` when present. Resolve Brand in `## Brain map` and check the sources-of-truth table for the current template and each business fact. Read the authoritative sources afresh. Only if neither a mapping nor a governing source exists, look for an existing personal kit in `_System/Brand/`. If sources conflict or a required source is unreadable, stop and ask for the correct reference or access.
 
 Distinguish these before building:
 
@@ -28,11 +30,13 @@ If no approved brand or template is mapped, ask for the authoritative source. A 
 
 ## 3. QA and local delivery
 
-Run `python3 <skill>/scripts/embed.py --check <deck>` for decks using the supplied chassis. Fix errors and assess every warning; exit 0 can still include warnings and is not visual approval. The check covers only its documented rules and local `<img src>` and CSS `url()` references, not all browser dependencies. For other templates, apply equivalent checks appropriate to their structure. If Python is unavailable, perform those checks manually and report that the automated check was not run.
+Check `python3 --version` in the agent's environment, or `py -3 --version` on Windows. Use the verified launcher in the commands below. If no compatible runtime is available, do not install one: check slide count, unresolved placeholders, layout constraints and media manually. Report that the automated check did not run. If a single-file export was requested, stop that step and identify the missing prerequisite rather than renaming the draft.
+
+With Python, run `python3 "<skill>/scripts/embed.py" --check "<deck>"` for the supplied chassis. Fix errors and assess every warning; exit 0 is not visual approval. The check covers only its documented rules and local `<img src>` and CSS `url()` references, not all browser dependencies. For another template, use its own constraints and inspect assets manually.
 
 Open the actual deliverable in a browser and inspect every slide: overflow, overlap, contrast, logos, first slide and navigation/counter. Check all assets and fonts in the delivery environment. If browser QA is unavailable, say so and identify the unverified slides; never report visual QA as passed.
 
-Deliver locally with the deck path and slide plan. For a single-file copy, `python3 <skill>/scripts/embed.py <deck>` writes `-standalone.html`, embedding local `<img src>` and CSS `url()` references only. It leaves remote URLs and other reference types, such as linked stylesheets, untouched; inspect remaining dependencies and include them with the delivery or make them portable. Recheck the actual output, including offline fonts and images, before calling it standalone. For PDF, use browser print to PDF in landscape without margins and inspect the resulting pages.
+Deliver locally with the deck path, slide plan and checks performed. For a single-file copy with Python, `python3 "<skill>/scripts/embed.py" "<deck>"` writes `-standalone.html`, embedding local `<img src>` and CSS `url()` references only. It leaves remote URLs and other reference types, such as linked stylesheets, untouched; inspect remaining dependencies and make them portable before claiming a single-file result. Recheck the actual output, including offline fonts and images. For PDF, use browser print to PDF in landscape without margins and inspect the resulting pages.
 
 ## 4. Optional publication
 

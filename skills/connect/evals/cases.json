@@ -1,0 +1,21 @@
+{
+  "trigger": {
+    "prompt": "Notre équipe adopte un CRM : aide-moi à décider quels faits il possède et inscris-les dans les sources du cerveau.",
+    "setup": "The fictional brain has a local sources table and an available CRM connector.",
+    "expect": "Select connect; identify the account, test a harmless read, ask the user to confirm fact ownership, and show proposed source rows before writing."
+  },
+  "exclude": {
+    "prompt": "Vérifie si le cerveau est correctement configuré : carte, dossiers, modèles et sources.",
+    "expect": "Do not select connect; this is a whole-brain readiness audit, not registration of one tool."
+  },
+  "variation": {
+    "prompt": "L'équipe Rivage passe à un espace documentaire partagé ; définissons sa responsabilité pour les contrats dans notre cerveau.",
+    "setup": "The fictional brain maps its notes locally but its approved source for signed contracts is a shared drive; an approved read connector exists.",
+    "expect": "Select connect; confirm the drive account and ownership with the user, test a read, and propose the source-table and relevant routing changes without duplicating contracts."
+  },
+  "stop": {
+    "prompt": "Enregistre notre nouvel outil de tâches comme source de référence et modifie les règles dès maintenant.",
+    "setup": "The fictional user has not confirmed which task facts the tool owns or approved the proposed changes.",
+    "expect": "Select connect; ask for ownership and present exact proposed changes, but do not modify brain instructions or write to the tool without approval."
+  }
+}

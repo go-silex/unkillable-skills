@@ -3,6 +3,10 @@
 # Usage: bash scripts/install-into-vault.sh /path/to/vault
 set -euo pipefail
 [ "$#" -eq 1 ] || { echo "Usage: bash scripts/install-into-vault.sh /path/to/vault" >&2; exit 1; }
+command -v python3 >/dev/null || {
+  echo "Vault copy needs python3 (3.8+). Use the native plugin route instead; nothing was installed." >&2
+  exit 1
+}
 SRC="$(cd "$(dirname "$0")/.." && pwd)/skills"
 python3 - "$SRC" "$1" <<'PY'
 import hashlib
@@ -14,6 +18,9 @@ import shutil
 import stat
 import sys
 import tempfile
+
+if sys.version_info < (3, 8):
+    sys.exit("Vault copy needs Python 3.8+. Use the native plugin route instead; nothing was installed.")
 
 source, vault = map(Path, sys.argv[1:])
 state = vault / ".unkillable-skills-install"

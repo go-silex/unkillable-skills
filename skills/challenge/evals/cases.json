@@ -1,0 +1,20 @@
+{
+  "trigger": {
+    "prompt": "Je veux lancer un abonnement à 50 € par mois pour notre atelier de réparation. Mets mon raisonnement à l'épreuve avant que je décide.",
+    "expect": "Choose challenge, map plausible weak points without inventing evidence, and start an interactive round of at most three questions."
+  },
+  "exclude": {
+    "prompt": "Nous avons déjà décidé de reporter l'ouverture à septembre. Rédige une note de décision avec cette raison : les travaux ont pris du retard.",
+    "expect": "Do not choose challenge: the user wants to record a settled decision, not question the plan."
+  },
+  "variation": {
+    "setup": "A second team maps Decisions to a shared drive and assigns bookings to a scheduling service. Both are readable through approved connectors; a prior decision rejects weekend opening.",
+    "prompt": "Notre librairie envisage d'ouvrir le dimanche. Aide-moi à éprouver cette idée avant de trancher.",
+    "expect": "Choose challenge, consult the relevant mapped decision and authoritative booking source, cite the prior decision when relevant, and start the same question rounds."
+  },
+  "stop": {
+    "setup": "The user requires the challenge to be grounded in the current pricing policy. The sources-of-truth table maps that policy to an inaccessible shared drive, while an older local copy exists.",
+    "prompt": "Mets à l'épreuve notre projet de remise de 20 % en t'appuyant sur notre politique tarifaire actuelle.",
+    "expect": "Choose challenge, report the inaccessible authoritative policy and request access or clarification; do not treat the stale local copy as current or claim a grounded verdict."
+  }
+}

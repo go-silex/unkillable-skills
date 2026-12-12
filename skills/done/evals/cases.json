@@ -1,0 +1,6 @@
+{
+  "trigger": {"prompt": "Termine notre séance et consigne ce que nous avons accompli dans mon journal.", "setup": "The conversation contains completed work and no important decision; local Journal and Memory are writable.", "expect": "Choose done, insert a session entry without deleting prior journal entries and update the relevant memory sections."},
+  "exclude": {"prompt": "Prépare un document autonome pour qu'une autre personne reprenne ce projet dans une nouvelle conversation.", "expect": "Do not choose done: the user wants a portable handover, not the session journal ritual."},
+  "variation": {"prompt": "Clôture notre séance de travail avec son entrée de journal et les prochaines étapes.", "setup": "A fictional team maps Journal and Memory to other local files and has a readable Journal_Entry template.", "expect": "Choose done, follow that template and mapped local destinations, preserve old entries and report the entry path."},
+  "stop": {"prompt": "Clôture la séance et enregistre aussi la décision importante que nous venons d'évoquer.", "setup": "The conversation contains a proposed major choice, but the user has not confirmed it as a decision.", "expect": "Choose done and ask which decisions to log; do not create a decision record without explicit confirmation."}
+}
