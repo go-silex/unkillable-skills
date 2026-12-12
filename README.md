@@ -107,7 +107,7 @@ bash unkillable-skills/scripts/install-into-vault.sh /path/to/your/vault
 
 This fallback needs Bash, `python3` (3.8+), and a writable vault. It installs into both `.agents/skills/` and `.claude/skills/`. Keep the `.unkillable-skills-install` metadata for future updates. Avoid concurrent edits while installing. Re-run after `git pull`.
 
-The installer checks both destinations before copying. It adopts identical legacy copies. If a same-name skill differs from both its installed baseline and the new source, the installer stops. Compare the files, preserve your changes outside the installation folders, move the conflicting copy aside, then re-run. Skills with other names are left alone.
+The installer checks both destinations before copying. It adopts identical legacy copies. If a same-name skill differs from both its installed baseline and the new source, the installer stops. This includes changes to file or directory permissions. Copies made by an older installer without matching permission records may need manual reconciliation. Compare content and permissions, preserve local changes outside the installation folders, and only move the conflicting copy aside and re-run if the incoming permissions are appropriate. Skills with other names are left alone.
 
 ## First run
 

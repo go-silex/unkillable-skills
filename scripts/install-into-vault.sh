@@ -52,6 +52,8 @@ def digest(root):
         info = path.lstat()
         if stat.S_ISLNK(info.st_mode):
             fail(f"Symlink is not supported: {path}")
+        # The staged tree replaces both files and directories, including their modes.
+        record(stat.S_IMODE(info.st_mode).to_bytes(2, "big"))
         if stat.S_ISDIR(info.st_mode):
             record(b"directory")
             record(os.fsencode(relative))
@@ -60,7 +62,6 @@ def digest(root):
         elif stat.S_ISREG(info.st_mode):
             record(b"file")
             record(os.fsencode(relative))
-            record(b"1" if info.st_mode & 0o111 else b"0")
             result.update(info.st_size.to_bytes(8, "big"))
             with path.open("rb") as stream:
                 for chunk in iter(lambda: stream.read(1024 * 1024), b""):

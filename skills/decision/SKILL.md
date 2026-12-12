@@ -7,14 +7,14 @@ description: Record a confirmed important choice and its history in the brain; u
 
 Keep the memory of important choices, simply. Talk in the user's language; content in the language `AGENTS.md` sets.
 
-**Needs:** A confirmed important choice and access to the Decisions and Memory destinations, relevant sources of truth and any mapped Templates source.
+**Needs:** A confirmed important choice, access to Decisions and Memory, relevant sources of truth and the authoritative `Decision.md` template source when governed.
 
 ## Find your way
 
 Read the root `AGENTS.md` first; it wins over this skill on everything it states.
 
-- Paths from its `## Brain map`: Decisions, Memory. For a role missing from the map only: `00_COCKPIT/Decisions/`, `_System/MEMORY.md`. Before writing outside local work, show the exact destination, content and audience, obtain explicit approval, and verify the result.
-- The Decisions folder's instructions and `Decision.md` in the mapped Templates source win over the format below. If Templates is absent from the map, use `_System/Templates/`; a missing default folder or template permits the format below. An unreadable mapped source blocks its dependent write.
+- Paths: use project routing and sources of truth, then `## Brain map` roles Decisions and Memory. Only if neither governs a role, use `00_COCKPIT/Decisions/` or `_System/MEMORY.md` respectively. Before writing outside local work, show the exact destination, content and audience, obtain explicit approval, and verify the result.
+- Follow the Decisions folder's instructions. For `Decision.md`, first use its specific project sources-of-truth row, then the explicit Templates role, and only if neither governs it look in `_System/Templates/`. Stop the affected write if a required template is missing or its authoritative source is unreadable or conflicting. Use the format below only when no template is required and none exists.
 - Resolve business facts using source-of-truth rows and locations by Brain map role. Ask about ambiguous or conflicting ownership; report inaccessible mapped or authoritative sources and stop affected writes rather than substituting local copies.
 
 ## Is it a decision?

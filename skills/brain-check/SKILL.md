@@ -25,7 +25,7 @@ Check that the brain is ready for the Unkillable skills, report what is wrong, f
 | 5 | Sources of truth | `AGENTS.md` has a table with a "Source of truth" column. |
 | 6 | Connectors | Each relevant external tool connected in this session has its confirmed fact ownership in the table. List available tools; a connector alone does not establish ownership. |
 | 7 | Routing | `AGENTS.md` says where each kind of note goes (a routing table or a section per folder). |
-| 8 | Templates | The mapped Templates source can be read; report missing `Person.md` or `Decision.md` without creating substitutes. |
+| 8 | Templates | For each relevant note type, check its specific named template row in the sources table first, then the mapped Templates role only if no specific row exists, then `_System/Templates/` only if neither is set. Report conflicting mappings, unavailable authoritative sources and missing required templates; do not create substitutes. |
 | 9 | Folder instructions | Each top-level folder is described somewhere: its own `AGENTS.md` or `README.md`, or the routing of the root `AGENTS.md`. Only a folder described nowhere fails. |
 | 10 | Inbox | Fewer than 15 items. No note outside the inbox still has `type: capture`. |
 | 11 | Old commands | Compare the intent of commands in `.claude/commands/`, `.opencode/command/` or `.agents/workflows/` with installed skills. Flag actual overlaps, not names alone (a legacy `briefing` may overlap `welcome`, `triage` may overlap `inbox`). |
@@ -54,7 +54,7 @@ Apply only what was approved. Never delete, rename or overwrite a user's note. F
 - **Location unavailable**: distinguish a missing local path from an unreadable external source. Ask for the correct location or access; never substitute a default for an unavailable mapped role. Resolve ambiguous or conflicting mappings with the user.
 - **No sources table**: propose rows from the user's confirmed ownership and mapped sources, then ask what each relevant tool owns (`connect` skill). Do not assume a connected tool owns a fact.
 - **Connected tool not in the table**: run the `connect` steps for it.
-- **No template**: identify the authoritative Templates source and ask its owner to supply the missing template. If the source is readable and the template is absent, skills may use their own format; an unreadable mapped source blocks template-dependent work.
+- **Template problem**: report the specific named source or mapped role, the missing required template, conflict or access failure, and ask the user or owner to resolve it. Template-dependent work stays blocked; never create a substitute. When neither source nor role is set, `_System/Templates/` is the local default; a missing default template permits a skill's own format only if the template is not required.
 - **Folder without instructions**: write a 3-line `README.md` saying what goes there, drawn from the routing; ask if unclear.
 - **Old commands**: show possible duplicates and ask before any change; preserve user instructions and host-specific commands.
 

@@ -7,12 +7,12 @@ description: Capture a raw thought, task or link in the brain's inbox without fi
 
 The user throws a raw thought, often dictated. Drop it cleanly into the inbox without filing it.
 
-**Needs:** The user's text, the Inbox location and its write access, and access to a mapped Templates source if one exists.
+**Needs:** The user's text, Inbox write access, and access to the authoritative `Capture.md` template source when governed.
 
 ## Find your way
 
-- Inbox path: `## Brain map` of the root `AGENTS.md`, role Inbox. If the map has no Inbox: `00_IMPORT/` (create it and say so). Before writing outside local work, show the exact destination, content and audience, obtain explicit approval, and verify the result.
-- Read `Capture.md` from the mapped Templates source if present. An absent Templates role defaults to `_System/Templates/`; a missing default folder or template permits the format below. A mapped but unreadable source blocks the write; never create a local substitute.
+- Inbox path: use project routing and sources of truth, then the `## Brain map` role Inbox. Only if neither governs it, use `00_IMPORT/` (create it and say so). Before writing outside local work, show the exact destination, content and audience, obtain explicit approval, and verify the result.
+- For `Capture.md`, first use its specific project sources-of-truth row, then the explicit Templates role, and only if neither governs it look in `_System/Templates/`. Stop the affected write if a required template is missing or its authoritative source is unreadable or conflicting. Use the format below only when no template is required and none exists.
 - Apply project instructions and source-of-truth rows by fact; use the Brain map for roles. Resolve conflicting or ambiguous routing with the user. An unavailable mapped Inbox blocks the write, not a local fallback.
 - File name and content language: what `AGENTS.md` says wins. Default name `YYYY-MM-DD_Short_Title.md`, no accents, no spaces.
 

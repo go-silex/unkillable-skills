@@ -150,6 +150,8 @@ references = []
 total_chars = 0
 for directory in skills:
     label = directory.name
+    if (directory / "agents/openai.yaml").exists():
+        error(f"{label}: keep agents/openai.yaml in a dedicated Codex export, not the shared plugin")
     try:
         text = (directory / "SKILL.md").read_text(encoding="utf-8")
     except OSError as exc:

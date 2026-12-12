@@ -7,16 +7,16 @@ description: Triage and file captured brain inbox notes using the user's routing
 
 File captured items without losing their content. Talk in the user's language; content in the language `AGENTS.md` sets.
 
-**Needs:** Read access to the Inbox, routing and relevant sources of truth, plus write access to approved destinations and any mapped Templates source.
+**Needs:** Read access to the Inbox, routing, relevant sources of truth and the authoritative template for each note type, plus write access to approved destinations.
 
 ## Find your way
 
 Read the root `AGENTS.md` first; it wins over this skill on everything it states.
 
-- Inbox path: its `## Brain map`, role Inbox (default `00_IMPORT/` only if the map has none).
+- Inbox path: use project routing and sources of truth, then the `## Brain map` role Inbox. Only if neither governs it, use `00_IMPORT/`.
 - Destinations: its routing (a table "If it is… / It goes to…" or a section per folder), then the `AGENTS.md` or `README.md` of the destination folder. Never guess a destination.
 - Sources of truth: if a tool owns a fact, propose it there, not as a second master. Show the exact destination, content and audience, obtain explicit approval, and verify the write before archiving the capture. A connector is not approval.
-- Templates: follow the mapped Templates source for the note type. If the role is absent, use `_System/Templates/`; a missing default folder or template permits the format below. If a mapped source is unreadable, report it and leave template-dependent items in the inbox.
+- For each note type's named template, first use its specific project sources-of-truth row, then the explicit Templates role, and only if neither governs it look in `_System/Templates/`. If a required template is missing or its authoritative source is unreadable or conflicting, report it and leave affected items in the inbox. Use the format below only when no template is required and none exists.
 - Use Brain map locations by role and source-of-truth rows by fact. If a mapped source is unavailable or ownership or routing conflicts, leave affected items untouched and ask for access or clarification; do not substitute a local copy or another owner.
 - Confidentiality rules of `AGENTS.md` apply to where things go.
 
@@ -51,7 +51,7 @@ For each approved line:
 - **Merge**: add the content to the existing note under a dated line, then move the capture to the archive folder (or ask if there is none). Never delete.
 - **Task**: `- [ ]` in the project note or the cockpit, or in the task tool if it owns tasks; then archive the capture.
 - **Person mentioned with new information**: update their existing note only with sourced facts and according to its template and fact ownership.
-- **Decision**: ask for confirmation before recording the choice and its dated history; unconfirmed choices stay in the inbox.
+- **Decision**: confirm the important choice, then invoke the `decision` skill with the choice, rationale, date and source. Preserve its external-write approval rules. Archive only after it verifies Current, dated History, `Decisions_Log.md` and Memory. If confirmation or a required detail is missing, or any step is blocked, retain the original and report it pending.
 - **Unclassifiable or too thin**: leaves the inbox untouched (keeps `type: capture`).
 
 | The note is | `type` |

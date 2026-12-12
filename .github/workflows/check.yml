@@ -22,6 +22,15 @@ jobs:
           install_skills
           install_skills
           skill="$vault/.claude/skills/capture"
+          # Local restrictions, even with unchanged bytes, must survive upgrades.
+          other="$vault/.agents/skills/capture"
+          chmod 600 "$skill/SKILL.md"
+          echo 'Upstream change' >> "$work/skills/capture/SKILL.md"
+          if install_skills; then exit 1; fi
+          test "$(stat -c %a "$skill/SKILL.md")" = 600
+          cmp "$skill/SKILL.md" "$other/SKILL.md"
+          chmod --reference="$other/SKILL.md" "$skill/SKILL.md"
+          install_skills
           echo 'Local change' >> "$skill/SKILL.md"
           if install_skills; then exit 1; fi
           mv "$skill" "$work/saved"

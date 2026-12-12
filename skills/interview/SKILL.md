@@ -16,7 +16,7 @@ Read the root `AGENTS.md` first; it wins over this skill on everything it states
 - Paths from its `## Brain map`. Progress file: `<Cockpit>/Interview_Progress.md` (default Cockpit `00_COCKPIT/` only if the role is absent and no governing source specifies it).
 - Routing: the table "If it is… / It goes to…" of `AGENTS.md`, or each folder's `AGENTS.md` or `README.md`. Answers are filed with it, never by guess.
 - Confidentiality rules of `AGENTS.md` apply to every answer.
-- Templates: a new person, decision or project note follows its template in the mapped source. If that source is unreadable, report it and leave template-dependent work pending.
+- Templates: for each new note type, resolve its specific named template row in the sources table first, then the mapped Templates role if no specific row exists, then `_System/Templates/` only if neither is set. A missing required template, conflicting mapping or unreadable authoritative source blocks the affected step: ask for resolution or access, never create a substitute. A missing default template permits a skill's own format only when no template is required.
 - Sources of truth: resolve each fact to its authoritative source, using the map for note roles. A connected tool is not proof of ownership. Confirm ambiguous or conflicting ownership or routing with the user.
 - If a mapped or authoritative source is unreadable, ask for access and leave the affected step pending; never substitute a local copy. Default paths apply only to absent roles with no governing source. Optional unavailable context may be flagged and omitted.
 - Before any write outside local work, show the exact destination, content and audience, obtain explicit approval, and verify the write.
@@ -81,11 +81,12 @@ Dates follow the user's working days; `AGENTS.md` may set the window. Status val
    - Number it: "3/8 ·".
 4. When the answer comes:
    - Clean the dictation lightly, keep the user's words.
-   - Resolve each piece by fact ownership and routing: relationship context → person note, a priority → its authoritative source, a project → its note, a rule about how to work with them → `AGENTS.md` (show the line, ask first), a decision → ask before recording. One answer can feed several places. Do not copy externally owned facts into a second master.
+   - Resolve each piece by fact ownership and routing: relationship context → person note, a priority → its authoritative source, a project → its note, a rule about how to work with them → `AGENTS.md` (show the line, ask first). One answer can feed several places. Do not copy externally owned facts into a second master.
+   - For an important choice, confirm with the user that it is decided, then hand the choice, rationale, date and source to the `decision` skill. Resolve and supply its authoritative template as above before its dependent write. Respect its approval and external-write gates. Verify the decision note's Current and dated History, `Decisions_Log.md` and Memory agree before marking it filed. If the skill is unavailable or any required step is blocked, leave the decision pending and report it as such.
    - Tag each fact filed in a brain note `(interview Jn)`; follow the external source's own format for approved writes.
    - Reply in one short line: where it went or what remains pending. Then the next question.
 5. The user says "skip": move on. "Stop" or "later": end the session; unanswered questions move to the next day under "Carried over".
-6. End of day: tick the answered questions, write one line per answer in "Log" (`<question> → <where it was filed>`), set the day `done` (or `in progress` if questions remain), update `updated:`. Close with: how many answered, where things went, tomorrow's theme.
+6. End of day: tick the answered questions, write one line per answer in "Log" (`<question> → <where it was filed or what is pending>`), set the day `done` (or `in progress` if questions remain), update `updated:`. Close with: how many answered, where things went, any pending filing, tomorrow's theme.
 
 ## After the seven days
 

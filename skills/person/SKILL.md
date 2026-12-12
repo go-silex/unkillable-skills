@@ -7,14 +7,14 @@ description: Create or update a person's relationship note and offer CRM changes
 
 One note per person, answering "who is this" and "what should I know before talking to them". Talk in the user's language; content in the language `AGENTS.md` sets.
 
-**Needs:** The person's identity and sourced information, access to People and any mapped Templates source, and access to the authoritative contact source when its facts are needed.
+**Needs:** The person's identity and sourced information, People access, the authoritative `Person.md` template source when governed, and the authoritative contact source when its facts are needed.
 
 ## Find your way
 
 Read the root `AGENTS.md` first; it wins over this skill on everything it states.
 
-- People path from its `## Brain map` (role People). If the map has none: `People/`.
-- Template: if the mapped Templates source holds `Person.md`, follow it exactly (sections, frontmatter, which sections are replaced and which are only added to). If the role is absent, use `_System/Templates/`; a missing default folder or template permits the format below. If the mapped source is unreadable, report it and stop rather than create a substitute. Read applicable People instructions.
+- People path: use project routing and sources of truth, then the `## Brain map` role People. Only if neither governs it, use `People/`.
+- For `Person.md`, first use its specific project sources-of-truth row, then the explicit Templates role, and only if neither governs it look in `_System/Templates/`. Follow the template exactly. Stop the affected write if a required template is missing or its authoritative source is unreadable or conflicting. Use the format below only when no template is required and none exists. Read applicable People instructions.
 - Sources of truth: find who owns contact details, company and deal stage by fact; use the Brain map for roles. If ownership or identity is ambiguous, ask before writing. If a mapped or authoritative source needed for the change is unreadable, report it and block the affected step rather than using a stale local copy. If a CRM owns facts, the note keeps the rest and a link (`crm:` field) to the record. For any write outside local work, show the exact destination, content and audience, obtain explicit approval, and verify the result.
 
 ## Steps

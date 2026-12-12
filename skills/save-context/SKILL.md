@@ -7,13 +7,13 @@ description: Save a self-contained handover for another session, tool or colleag
 
 Write a handover document that stands on its own. Talk in the user's language; content in the language `AGENTS.md` sets.
 
-**Needs:** The current conversation, a writable handover destination and Memory, and access to any mapped Templates source.
+**Needs:** The current conversation, a writable handover destination and Memory, and access to the authoritative `Context.md` or `Handover.md` template source when governed.
 
 ## Find your way
 
-- Path: `## Brain map` of the root `AGENTS.md`, role Cockpit (default `00_COCKPIT/` only if the map has none). File: `<Cockpit>/Context/YYYY-MM-DD_Short_Title.md`, or the brain's naming convention. Create `Context/` if needed.
-- If the mapped Templates source holds `Context.md` or `Handover.md`, use it instead of the format below. If Templates is absent from the map, use `_System/Templates/`; a missing default folder or template permits the format below. If a mapped source is unreadable, report it and stop rather than create a local substitute.
-- Use the Brain map for locations and source-of-truth rows for fact ownership. Ask about conflicting or ambiguous ownership; report an unreadable mapped or authoritative source and stop the affected write rather than substituting a stale local copy. Memory defaults to `_System/MEMORY.md` only when its role is absent.
+- Path: use project routing and sources of truth, then `## Brain map` role Cockpit. Only if neither governs it, use `00_COCKPIT/`. File: `<Cockpit>/Context/YYYY-MM-DD_Short_Title.md`, or the brain's naming convention. Create `Context/` if needed.
+- For `Context.md` or `Handover.md`, first use the specific project sources-of-truth row, then the explicit Templates role, and only if neither governs either template look in `_System/Templates/`. Stop the affected write if a required template is missing or its authoritative source is unreadable or conflicting. Use the format below only when no template is required and none exists.
+- Use source-of-truth rows for fact ownership. Ask about conflicting or ambiguous ownership; report an unreadable mapped or authoritative source and stop the affected write rather than substituting a stale local copy. For Memory, use the project source or routing, then its Brain map role; default to `_System/MEMORY.md` only if neither governs it.
 - Before writing outside local work, show the exact destination, content and audience, obtain explicit approval, and verify the write.
 - If the work belongs to a project or client folder that has its own `AGENTS.md`, ask whether the document should live there instead.
 
