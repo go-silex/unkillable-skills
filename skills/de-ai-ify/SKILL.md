@@ -1,6 +1,6 @@
 ---
 name: de-ai-ify
-description: Removes the patterns that make a text sound AI-written and restores a human voice, without changing what it says. Runs after writing, on a post, newsletter, email, script, web page, chat message or meeting summary. Use when the user says "de-ai-ify", "humanize", "ça sent l'IA", "rends ça humain", "enlève le slop", "passe ce texte au filtre", "make it sound human".
+description: Humanize an existing text without changing its substance; use for "de-ai-ify" or "ça sent l'IA". For a new message, use draft.
 ---
 
 # De-AI-ify
@@ -10,8 +10,8 @@ The text is already written. Remove what gives the machine away, keep the substa
 ## Input
 
 - Pasted text: return the corrected version in the chat, in the same format (a post stays a post, an email an email, a chat message keeps its bullets if they help reading).
-- A file path: read it fully, write the corrected version next to it with the suffix `-HUMAN` (`Note.md` becomes `Note-HUMAN.md`). Never overwrite the original.
-- If the brain has a **Voice** file (role Voice in the `## Brain map` of the root `AGENTS.md`), read it: the result must sound like that person, not like a generic human.
+- A file path: read it fully, write the corrected version next to it with the suffix `-HUMAN` (`Note.md` becomes `Note-HUMAN.md`). Never overwrite the original. For a write outside local work, show the exact destination, content and audience, obtain explicit approval, and verify the result.
+- If the brain has a **Voice** source (role Voice in the `## Brain map` of the root `AGENTS.md`), read it: the result must sound like that person, not like a generic human. If the mapped source is unreadable, report it rather than silently substituting another guide.
 
 ## What to remove
 
@@ -49,10 +49,10 @@ Varied sentence length: four words after a long sentence carry more than a regul
 ## Examples
 
 **Before:** « Dans un monde où l'intelligence artificielle ne cesse de se développer, il est crucial de comprendre que tirer parti de l'IA de manière efficace ne se résume pas à utiliser la technologie la plus avancée. »
-**After:** « L'IA marche mieux quand tu l'utilises pour des tâches précises : écrire du code, analyser des données, répondre à des questions. »
+**After:** « Bien utiliser l'IA ne se résume pas à choisir la technologie la plus avancée. »
 
 **Before:** "It is important to note that, moreover, numerous companies have implemented innovative solutions in order to optimize their processes."
-**After:** "Plenty of companies have done it already. Most simplified their processes before adding anything."
+**After:** "Many companies have introduced new solutions to improve their processes."
 
 **Before:** « Une facture est rattachée à la période de la prestation, et non à sa date d'émission. »
-**After:** « Une facture va dans le mois de la prestation : le travail de mars va dans mars, même si la facture part en avril. »
+**After:** « Une facture va dans la période de la prestation, pas dans celle de son émission. »

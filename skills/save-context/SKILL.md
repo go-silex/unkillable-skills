@@ -1,6 +1,6 @@
 ---
 name: save-context
-description: Turns the current conversation into a self-contained context document saved in the second brain, so a new conversation, another AI tool or a colleague can pick up the work with zero prior context. Use when the user says "save context", "sauvegarde le contexte", "passation", "résume pour reprendre plus tard", "handover", "I'll continue in another chat".
+description: Save a self-contained handover for another session, tool or colleague; use for "save context" or "passation". For the session journal ritual, use done.
 ---
 
 # Save context
@@ -10,7 +10,8 @@ Write a handover document that stands on its own. Talk in the user's language; c
 ## Find your way
 
 - Path: `## Brain map` of the root `AGENTS.md`, role Cockpit (default `00_COCKPIT/` only if the map has none). File: `<Cockpit>/Context/YYYY-MM-DD_Short_Title.md`, or the brain's naming convention. Create `Context/` if needed.
-- If the Templates folder holds `Context.md` or `Handover.md`, use it instead of the format below.
+- If the mapped Templates source holds `Context.md` or `Handover.md`, use it instead of the format below. If the source is unreadable, report it and stop rather than create a local substitute.
+- Before writing outside local work, show the exact destination, content and audience, obtain explicit approval, and verify the write.
 - If the work belongs to a project or client folder that has its own `AGENTS.md`, ask whether the document should live there instead.
 
 ## 1. Compact the conversation

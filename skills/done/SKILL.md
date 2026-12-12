@@ -1,6 +1,6 @@
 ---
 name: done
-description: End-of-session log for the second brain. Spots the important decisions taken in the session and asks before logging them, then writes what was done, decided and what comes next at the top of the journal, and updates the memory so the next session (or another AI tool) picks up without losing anything. Use when the user says "done", "on clôture", "fin de session", "log la session", "wrap up", "close the session".
+description: Close a session with a local journal entry, confirmed decisions and updated memory; use for "done" or "fin de session". For a portable handover, use save-context.
 ---
 
 # Done: end of session
@@ -11,8 +11,8 @@ Leave a clean trace of this session in the brain. Local only: nothing is sent an
 
 Read the root `AGENTS.md` first; it wins over this skill on everything it states.
 
-- Paths come from its `## Brain map`. For a role missing from the map only: Journal `00_COCKPIT/Journal.md`, Memory `_System/MEMORY.md`, Decisions `00_COCKPIT/Decisions/`, Inbox `00_IMPORT/`. If the journal does not exist, create it with the header `# Journal`.
-- If the Templates folder holds `Journal_Entry.md`, use its format instead of the one below.
+- Paths come from its `## Brain map`. For a role missing from the map only: Journal `00_COCKPIT/Journal.md`, Memory `_System/MEMORY.md`, Decisions `00_COCKPIT/Decisions/`, Inbox `00_IMPORT/`. If the local journal does not exist, create it with the header `# Journal`. This ritual stays local: if any destination is external, report it and stop rather than writing there.
+- If the mapped Templates source holds `Journal_Entry.md`, use its format instead of the one below. If that source is unreadable, report it and stop; never create a local substitute.
 
 ## 1. Spot the important decisions
 

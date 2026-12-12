@@ -72,6 +72,11 @@ def data_uri(path):
     return f"data:{mime or 'application/octet-stream'};base64,{base64.b64encode(path.read_bytes()).decode('ascii')}"
 
 
+def mask_comments(text):
+    """Keep offsets stable so lint and export see the same resources."""
+    return re.sub(r"<!--.*?-->", lambda m: re.sub(r"[^\n]", " ", m.group(0)), text, flags=re.S)
+
+
 def find_local_refs(text, base):
     """Yield (kind, start, end, ref, path) for every local reference in the document."""
     for m in IMG_SRC.finditer(text):
@@ -89,7 +94,7 @@ def find_local_refs(text, base):
 def embed(src, out):
     text = src.read_text(encoding="utf-8")
     base = src.parent
-    refs = sorted(find_local_refs(text, base), key=lambda r: r[1])
+    refs = sorted(find_local_refs(mask_comments(text), base), key=lambda r: r[1])
     missing = [(r, line_of(text, s)) for (_, s, _, r, p) in refs if not p.is_file()]
     for ref, ln in missing:
         print(f"WARNING line {ln}: file not found: {ref}", file=sys.stderr)
@@ -205,7 +210,7 @@ def contrast(a, b):
 def check(src):
     text = src.read_text(encoding="utf-8")
     errors, warnings = [], []
-    no_comments = re.sub(r"<!--.*?-->", lambda m: re.sub(r"[^\n]", " ", m.group(0)), text, flags=re.S)
+    no_comments = mask_comments(text)
 
     for m in re.finditer(r"\{\{[^{}]*\}\}", no_comments):
         errors.append((line_of(text, m.start()), f"placeholder left: {m.group(0)}"))
@@ -272,6 +277,8 @@ def main():
     if a.check:
         return check(src)
     out = Path(a.out).expanduser() if a.out else src.with_name(src.stem + "-standalone.html")
+    if out.exists() and out.samefile(src):
+        ap.error("choose an output file distinct from the source deck")
     return embed(src, out)
 
 

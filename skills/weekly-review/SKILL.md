@@ -1,6 +1,6 @@
 ---
 name: weekly-review
-description: Weekly review of the business and the second brain. Says what moved, what is stuck, what is drifting, sets next week's priorities, then offers a hygiene pass (inbox, memory, missing links, sources of truth). Use on the review day set in the brain, or when the user says "weekly review", "revue de la semaine", "bilan de la semaine", "endweek", "plan next week".
+description: Review the week's progress, obstacles and priorities, then offer brain hygiene; use for "weekly review" or "bilan de la semaine".
 ---
 
 # Weekly review
@@ -12,7 +12,8 @@ Step back on the week, leader to leader, then keep the brain clean. Talk in the 
 Read the root `AGENTS.md` first; it wins over this skill on everything it states (review day, folders, confidentiality).
 
 - Paths from its `## Brain map`: Cockpit, Journal, Memory, Context, Decisions, Inbox. For a role missing from the map only: `00_COCKPIT/`, `00_COCKPIT/Journal.md`, `_System/MEMORY.md`, `_System/Context.md`, `00_COCKPIT/Decisions/`, `00_IMPORT/`.
-- Reviews go to `<Cockpit>/Reviews/` unless `AGENTS.md` names another place. If the Templates folder holds `Weekly_Review.md`, use it.
+- Reviews go to `<Cockpit>/Reviews/` unless `AGENTS.md` names another place. If the mapped Templates source holds `Weekly_Review.md`, use it; if that source is unreadable, report it and stop rather than create a substitute.
+- Before a write outside local work, show the exact destination, content and audience, obtain explicit approval, and verify the result.
 - No review day set in `AGENTS.md`: after the first review, ask which day suits the user and offer to write it in `AGENTS.md`.
 
 ## Part 1: the business review

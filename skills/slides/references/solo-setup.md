@@ -1,0 +1,8 @@
+# Solo brand setup
+
+Use only when a solo user explicitly opts in and no existing authoritative brand source is mapped. Agree on the source's location and ownership before writing; confirm any write outside local work. Keep brand material in that source, not in the plugin. If an authoritative source already exists, read and update it only with the appropriate approval instead of making a second master.
+
+1. Ask together for the brand guide, logos, fonts, rules and, optionally, a presentation they like. A website can inform a draft when there is no guide; label inferences as unconfirmed.
+2. Draft `Brand_Kit.md` in the agreed location. Record the sources for colors, typography, logo choices, spacing and title rules. Map the chassis tokens `--bg`, `--surface`, `--ink`, `--ink-soft`, `--accent`, `--accent-ink`, `--line`, `--font-display`, `--font-body` and `--radius`. Check text/background and accent text/accent contrast, aiming for at least 4.5:1; propose corrections for weak contrast.
+3. Create `Deck_Template.html` from the skill's `assets/chassis.html`. Set the tokens, `{{LANG}}`, `{{FOOTER}}` and `{{LOGO}}`. Fill `{{FONTS_URL}}` or remove the optional stylesheet link. Leave `{{DECK_TITLE}}` and `<!-- SLIDES -->` for each deck. Resolve logo and font paths relative to the template. Use token changes or a commented `/* Brand adjustments */` block after the chassis CSS; preserve the supplied chassis.
+4. Make a separate three-slide sample using cover, bullets and big number layouts. Inspect it in a browser if available, disclose if not, and ask the user to approve the brand and template. Apply corrections before treating them as current. Keep source material and template in the agreed authoritative location, not a second store.

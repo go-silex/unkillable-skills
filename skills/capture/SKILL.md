@@ -1,6 +1,6 @@
 ---
 name: capture
-description: Drops an idea, a note, a task, a contact or a link into the second brain's inbox in seconds, without deciding where it goes, with the useful metadata (kind, source, people, due date) so the inbox can file it later. Use when the user says "capture", "note ça", "garde ça", "jette ça dans l'inbox", "remind me", "save this idea", or dictates a raw thought to keep.
+description: Capture a raw thought, task or link in the brain's inbox without filing it; use for "capture" or "note ça".
 ---
 
 # Capture
@@ -9,8 +9,8 @@ The user throws a raw thought, often dictated. Drop it cleanly into the inbox, w
 
 ## Find your way
 
-- Inbox path: `## Brain map` of the root `AGENTS.md`, role Inbox. If the map has no Inbox: `00_IMPORT/` (create it and say so).
-- If the Templates folder holds `Capture.md`, follow it instead of the format below.
+- Inbox path: `## Brain map` of the root `AGENTS.md`, role Inbox. If the map has no Inbox: `00_IMPORT/` (create it and say so). Before writing outside local work, show the exact destination, content and audience, obtain explicit approval, and verify the result.
+- Read `Capture.md` from the mapped Templates source if present. A mapped but unreadable source blocks this step; never create a local substitute.
 - File name and content language: what `AGENTS.md` says wins. Default name `YYYY-MM-DD_Short_Title.md`, no accents, no spaces.
 
 ## Steps

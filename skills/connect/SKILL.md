@@ -1,6 +1,6 @@
 ---
 name: connect
-description: Registers a newly connected tool (CRM, mail, calendar, chat, drive, task tool, meeting recorder) in the second brain, so every skill knows which facts that tool owns. Updates the "Sources of truth" table and the routing in AGENTS.md, settles what the brain keeps versus what the tool keeps, and tests one read. Use when the user says "connect", "j'ai connecté", "nouveau connecteur", "ajoute Attio", "add a source", "I connected my CRM", or when brain-check finds a connected tool missing from the table.
+description: Register a tool and its authoritative facts in the brain's sources table; use for "connect", "nouveau connecteur", or a missing source.
 ---
 
 # Connect a tool

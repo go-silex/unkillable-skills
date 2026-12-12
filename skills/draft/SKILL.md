@@ -1,6 +1,6 @@
 ---
 name: draft
-description: Drafts an email, a message or a post in the user's own voice, using the brain's voice guide and what it knows about the person, the relationship and the business. Builds the voice guide from the user's own texts if none exists. Never sends anything. Use when the user says "draft", "rédige", "écris un mail à", "réponds à", "prépare un message pour", "write an email to", "reply to".
+description: Draft a new email, message or post in the user's voice; use for "draft" or "rédige". To humanize existing text without changing its substance, use de-ai-ify.
 ---
 
 # Draft
@@ -23,7 +23,7 @@ In this order, first found wins, and say which one you used:
 3. The user's own sent messages to this person, through the mail or chat connector (read 3 to 5).
 4. Texts the user wrote in this conversation or in the brain (journal, dictations).
 
-If you had to fall back to 3 or 4, offer at the end: "Shall I build your voice guide from these examples?" On a yes, write the Voice file: tone in 3 lines, how they open and close, words they use, words they never use, length, 2 short real examples. Add the Voice row to the Brain map if missing.
+If the mapped Voice source is unreadable, report it rather than treating it as absent. If you had to fall back to 3 or 4, offer at the end: "Shall I build your voice guide from these examples?" On a yes, write the Voice file: tone in 3 lines, how they open and close, words they use, words they never use, length, 2 short real examples. Add the Voice row to the Brain map if missing. For an external destination, show the exact content and audience, obtain explicit approval, and verify the write.
 
 ## 1. Get the brief
 
@@ -52,5 +52,5 @@ Who it is for, what it is about, the goal (inform, ask, close, decline, follow u
 
 ## Rules
 
-- **Never send.** With a mail or chat connector, create a draft there only after an explicit yes.
+- **Never send.** Before creating a draft in a mail or chat tool, show its exact destination, content and audience, obtain explicit approval, and verify it was created.
 - Never invent history, a promise, a price or a date absent from the brain, the connected tools or the conversation.

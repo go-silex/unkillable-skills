@@ -1,16 +1,16 @@
 # Brain contract
 
-What the Unkillable skills expect from a second brain. Any brain that follows this contract works with the plugin, whatever its folder names. A brain builder (for example the Academy's brain factory) only has to write the three sections below in the root `AGENTS.md`.
+What the Unkillable skills expect from a second brain. Any brain that follows this contract works with the plugin, whatever its folder names. A brain builder records the Brain map and sources of truth in the root `AGENTS.md`.
 
-## 1. `AGENTS.md` only
+## 1. Instructions
 
-- The root `AGENTS.md` is the single instruction file. Claude Code, Codex and Antigravity all read it.
-- No `CLAUDE.md`. Claude Code reads `AGENTS.md` on its own when no `CLAUDE.md` exists (tested on Claude Code 2.1.325). A `CLAUDE.md` in the brain or in a parent folder takes precedence, so keep the brain away from any folder that holds one.
-- A folder that needs its own rules gets its own `AGENTS.md` (a stream, a client, a project). The root file says so.
+- The root `AGENTS.md` holds the shared brain instructions. A folder that needs its own rules gets its own `AGENTS.md`.
+- Hosts load instructions differently. For Claude Code, retain or set up a `CLAUDE.md` bridge containing `@AGENTS.md` when needed; do not assume it loads `AGENTS.md` on its own. Preserve existing `CLAUDE.md` and `CLAUDE.local.md` content and resolve conflicts with the user, without overwriting or archiving either.
+- Respect instructions already supplied by the host. Do not scan parent folders for instruction files.
 
 ## 2. `## Brain map`
 
-A table of roles and paths. Skills never assume a path: they read this table. Defaults apply only to a role missing from the table.
+A table of roles and locations. Skills read this table; defaults apply only when a role is absent, not when its mapped location is unavailable. A location may be local or an external authoritative source. Access external locations through their approved connector or ask for access; report unreadable sources and never create a local substitute.
 
 | Role | What it holds | Default if absent |
 |---|---|---|
@@ -25,15 +25,18 @@ A table of roles and paths. Skills never assume a path: they read this table. De
 | Voice | How the user writes (optional) | `_System/Voice.md` |
 | Brand | Brand kit, logos, deck template (optional) | `_System/Brand/` |
 
-Extra roles are allowed. A skill ignores a role it does not use.
+Extra roles are allowed. A skill ignores a role it does not use. Personal notes and rituals may remain local; team-owned templates, brand assets and business facts belong in the team's approved source, not in the plugin or a second local master.
+
+For example, a team can map Templates to `Company Drive / Shared / Templates` and add a sources row `Meeting template | Company Drive / Shared / Templates / Meeting.md`. Read that reference through the approved connector; do not create `_System/Templates/Meeting.md` as a replacement if it is unavailable.
 
 ## 3. Sources of truth
 
 A table that says which place owns each fact. Any heading works if it contains "truth" or "Sources" (for example `## Where the truth is`). Expected columns: `Fact | Source of truth`, optionally `Owner` and `Does not count`.
 
 - A row whose source is a folder of the brain: the brain owns the fact.
-- A row whose source is a tool (CRM, mail, calendar, task tool, drive): the tool owns the fact. The brain keeps a link and reads the tool, never a copy. A skill that learns such a fact offers to update the tool through its connector, after a yes.
-- A new tool gets connected: the `connect` skill adds its rows. `brain-check` flags connected tools missing from the table.
+- A row whose source is a tool (CRM, mail, calendar, task tool, drive): the tool owns the fact. The brain keeps a link and reads the source rather than maintaining a second master. A connector supplies access, not approval.
+- Before a write outside local work or publication, show the exact destination, content and audience, obtain explicit approval, then verify the result. If the source is unreadable or unwritable, report it and stop that operation.
+- A new tool gets connected: the `connect` skill proposes its rows. `brain-check` flags relevant connected tools missing from the table.
 
 ## 4. Conventions the skills respect
 
@@ -56,4 +59,4 @@ Every note a skill creates has `type` and `created: YYYY-MM-DD`. Other fields on
 | `person` | `updated`, `company`, `role`, `emails`, `crm` (link to the CRM record if a CRM owns contacts) |
 | `meeting`, `project`, `process`, `source`, `reference` | `source`, `people`, `related` |
 
-A template in the Templates folder replaces this table for its type.
+A template in the mapped Templates source replaces this table for its type. If the role is absent, the default is `_System/Templates/`; a missing default folder or absent template permits the skill's format. If a mapped source cannot be read, report it rather than silently using a fallback.

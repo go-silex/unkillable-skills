@@ -1,6 +1,6 @@
 ---
 name: challenge
-description: Stress-tests an idea, a plan or a decision before the user commits to it. Reads what the second brain already knows (past decisions, priorities, people, numbers), finds the weak points, then challenges the user in short rounds of up to three numbered questions, each with Claude's own position, until nothing weak is left. Ends with what holds, what changed and what stays open, and offers to log the decision. Use when the user says "challenge me", "challenge-moi", "challenge mon idée", "avocat du diable", "devil's advocate", "grill me", "démonte mon idée", "stress-test this", "est-ce que je me plante ?".
+description: Stress-test an idea or plan through adversarial questions before commitment; use for "challenge-moi" or "grill me". For recording a confirmed choice, use decision.
 ---
 
 # Challenge
@@ -100,7 +100,7 @@ Still open
 Then offer, one line each, and do only what gets a yes:
 
 - **Log the decision** with the `decision` skill, the Why filled from the session. Only for a new or changed decision that passes the `decision` test (direction, money, people, outside commitment, costly to undo). A session that confirms a decision already in the brain logs nothing: say "Your decision of <date> holds".
-- **Next steps** that came out (call someone, send a quote): to the task tool if the sources table names one, otherwise to the Memory's next steps.
+- **Next steps** that came out (call someone, send a quote): to the task tool if the sources table names one, otherwise to the Memory's next steps. For a write outside local work, show the exact destination, content and audience, obtain explicit approval, and verify the result.
 - **Capture the open points** in the inbox (`capture` rules), one note per point.
 - **Update a person's note** or the Context with a fact learned in the session (`person` rules, or show the line for Context).
 

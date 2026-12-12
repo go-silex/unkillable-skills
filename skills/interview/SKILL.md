@@ -1,6 +1,6 @@
 ---
 name: interview
-description: Fills the second brain by interviewing its owner. Seven days, one theme a day, 5 to 10 short questions asked one at a time, easy to answer by dictation on a phone. Checks the brain before each question so it never asks for something already known, files each answer with the brain's routing, and tracks progress in the cockpit. After the seven days it keeps going on the emptiest parts of the brain and the questions left open. Use when the user says "interview", "interviewe-moi", "pose-moi les questions du jour", "remplis mon cerveau", "fill my brain", "ask me today's questions".
+description: Interview the brain's owner one question at a time to fill knowledge gaps over seven days and beyond; use for "interviewe-moi" or "fill my brain".
 ---
 
 # Interview
@@ -14,7 +14,8 @@ Read the root `AGENTS.md` first; it wins over this skill on everything it states
 - Paths from its `## Brain map`. Progress file: `<Cockpit>/Interview_Progress.md` (default Cockpit `00_COCKPIT/` only if the map has none).
 - Routing: the table "If it is… / It goes to…" of `AGENTS.md`, or each folder's `AGENTS.md` or `README.md`. Answers are filed with it, never by guess.
 - Confidentiality rules of `AGENTS.md` apply to every answer.
-- Templates folder: a new person, decision or project note follows its template.
+- Templates: a new person, decision or project note follows its template in the mapped source. If that source is unreadable, report it and leave template-dependent work pending.
+- Sources of truth: before filing an answer outside local work, show the exact destination, content and audience, obtain explicit approval, and verify the write.
 
 ## Day 1: create the progress file
 

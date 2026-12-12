@@ -1,6 +1,6 @@
 ---
 name: inbox
-description: Processes the second brain's inbox. Reads every captured note, proposes where each one goes (destination, title, type, links), waits for the user's yes, then files them following the brain's own routing, merges duplicates and updates people notes. Use when the user says "inbox", "inbox processor", "triage", "trier", "vide l'inbox", "range l'inbox", "process my inbox", "clean up captures".
+description: Triage and file captured brain inbox notes using the user's routing; use for "process my inbox" or "vide l'inbox".
 ---
 
 # Inbox: empty the inbox
@@ -13,8 +13,8 @@ Read the root `AGENTS.md` first; it wins over this skill on everything it states
 
 - Inbox path: its `## Brain map`, role Inbox (default `00_IMPORT/` only if the map has none).
 - Destinations: its routing (a table "If it is… / It goes to…" or a section per folder), then the `AGENTS.md` or `README.md` of the destination folder. Never guess a destination.
-- Sources of truth: if a tool owns a fact (a task tool owns tasks, a CRM owns contact details), the item goes to that tool, not to a note. Offer it, after a yes, through the connector.
-- Templates: when filing turns a capture into a person, a decision or a meeting note, follow the Templates folder's template for that type.
+- Sources of truth: if a tool owns a fact, propose it there, not as a second master. Show the exact destination, content and audience, obtain explicit approval, and verify the write before archiving the capture. A connector is not approval.
+- Templates: follow the mapped Templates source for the note type. If that source is unreadable, report it and leave template-dependent items in the inbox, not in a local substitute.
 - Confidentiality rules of `AGENTS.md` apply to where things go.
 
 ## 1. Read and plan

@@ -1,11 +1,11 @@
 # Installer le plugin Unkillable (5 minutes)
 
-Le plugin ajoute à ton outil IA les rituels de ton second cerveau : vider l'inbox, clore une session, brancher un outil, faire le point en début de session. Il marche dans Claude Code, Codex (ChatGPT) et Antigravity.
+Le plugin ajoute à ton outil IA les rituels de ton second cerveau : vider l'inbox, clore une session, brancher un outil, faire le point en début de session. Choisis une seule méthode d’installation par outil.
 
 ## 0. Ce qu'il te faut
 
 - **Claude Code** (app Claude desktop, onglet Code, ou terminal) : un compte Claude payant (Pro, Max, Team ou Enterprise). Rien d'autre à installer.
-- **Codex ou Antigravity** : en plus, **Git**, un petit outil souvent absent des ordinateurs neufs. Vérifie dans le Terminal (Mac) ou PowerShell (Windows) avec `git --version`. Une réponse du type `git version 2.x` : c'est bon. Sinon :
+- **Codex, OMP ou Antigravity** : vérifie que **Git** est installé dans le Terminal (Mac) ou PowerShell (Windows) avec `git --version`. Une réponse du type `git version 2.x` : c'est bon. Sinon :
   - **Mac** : tape `xcode-select --install`, puis clique **Installer** dans la fenêtre qui s'ouvre (5 à 10 minutes, ton mot de passe Mac peut être demandé). Ça installe aussi Python, utile pour le skill `slides`.
   - **Windows** : installe **Git for Windows** depuis [git-scm.com/downloads/win](https://git-scm.com/downloads/win), options par défaut, en gardant cochée l'option qui ajoute Git au PATH.
   - Puis ferme et rouvre ton outil pour qu'il voie Git.
@@ -25,7 +25,7 @@ Puis, une seule fois, active les mises à jour automatiques : tape `/plugin`, va
 
 Cette méthode télécharge le plugin en ZIP depuis GitHub : pas besoin de Git. Si tu as déjà Git, `/plugin marketplace add go-silex/unkillable-skills` marche aussi (garde une seule des deux méthodes).
 
-### Codex ou l'app ChatGPT
+### Codex
 
 Dans un terminal :
 
@@ -33,9 +33,18 @@ Dans un terminal :
 codex plugin marketplace add go-silex/unkillable-skills
 ```
 
-Puis dans l'app ChatGPT (ou `/plugins` dans Codex) : **Plugins**, marketplace **Unkillable Companies**, installe **Unkillable**, et ouvre une nouvelle conversation.
+Puis lance `codex plugin add unkillable@unkillable-companies` ou installe **Unkillable** depuis `/plugins`. Ouvre une nouvelle conversation. Pour actualiser le catalogue : `codex plugin marketplace upgrade`. Dans ChatGPT, vérifie séparément les skills et connecteurs disponibles dans ton espace de travail.
 
-Pour recevoir les nouveaux skills : `codex plugin marketplace upgrade`, puis redémarre l'app.
+### OMP
+
+Dans un terminal :
+
+```sh
+omp plugin marketplace add go-silex/unkillable-skills
+omp plugin install unkillable@unkillable-companies
+```
+
+Dans une nouvelle session, utilise `/skill:brain-check`. Les autres skills s’appellent sur le même modèle, par exemple `/skill:welcome`.
 
 ### Antigravity
 
@@ -50,6 +59,8 @@ Pour recevoir les nouveaux skills : relance la même commande.
 ## 2. Ouvrir ton cerveau
 
 Ouvre ton dossier de notes dans l'outil (le dossier qui contient ton `AGENTS.md`). Puis lance `brain-check` : il vérifie que tout est en place et te demande avant de changer quoi que ce soit.
+
+En équipe, indique où se trouve le modèle à jour et qui le maintient. Par exemple, la communication garde la charte dans Drive ou SharePoint ; `slides` prépare une présentation **HTML distincte**. Si l’assistant ne peut pas lire le modèle, rétablis l’accès au lieu de créer une deuxième version. Le partage du résultat est une décision séparée.
 
 ## 3. Les commandes du quotidien
 
@@ -79,5 +90,5 @@ La liste complète des skills est dans le [README](README.md).
 ## Bon à savoir
 
 - `welcome`, `person` et `connect` lisent ton agenda, tes mails ou ton CRM seulement si ces outils sont **connectés** à ton IA (dans l'app Claude : Paramètres, Connecteurs). Sans connecteur, ils travaillent avec ton cerveau seul.
-- Le plugin ne crée jamais de `CLAUDE.md` : ton `AGENTS.md` suffit pour les trois outils. Si un `CLAUDE.md` existe dans ton dossier ou au-dessus, il passe devant : `brain-check` te le signale.
-- Rien ne part de ton ordinateur sans ton accord : pas d'envoi de mail, pas d'écriture dans ton CRM sans un oui.
+- Conserve tes règles dans `AGENTS.md` et vérifie que l’outil les a chargées. Si plusieurs fichiers d’instructions coexistent, examine-les avant de changer ton installation.
+- L’accès à un outil ne vaut pas autorisation d’écrire. Vérifie le résultat et la destination avant d’approuver un envoi ou une publication.

@@ -1,6 +1,6 @@
 ---
 name: welcome
-description: Start-of-session briefing for the second brain. Reads the journal, memory and inbox, plus the connected tools listed as sources of truth (calendar, mail, chat, CRM), then says where things stand, what is waiting and what to do first. Use at the start of a work session or when the user says "welcome", "briefing", "on reprend", "où on en est", "start the session", "what's on my plate".
+description: Brief the user at the start of a session from brain notes and authorized sources; use for "welcome", "on reprend" or "where are we?".
 ---
 
 # Welcome: start of session

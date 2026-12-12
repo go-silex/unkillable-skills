@@ -1,64 +1,179 @@
 #!/usr/bin/env python3
-"""Checks the plugin before a release: manifests agree, every skill is valid.
-Usage: python3 scripts/check.py"""
-import json, pathlib, re, sys
+"""Check plugin manifests and discoverable skill metadata before release."""
+import json
+import pathlib
+import re
+import sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 errors = []
-
-manifests = {
-    "plugin.json": root / "plugin.json",
-    ".claude-plugin/plugin.json": root / ".claude-plugin/plugin.json",
-    ".codex-plugin/plugin.json": root / ".codex-plugin/plugin.json",
-}
+warnings = []
 data = {}
-for label, path in list(manifests.items()) + [
-    (".claude-plugin/marketplace.json", root / ".claude-plugin/marketplace.json"),
-    (".agents/plugins/marketplace.json", root / ".agents/plugins/marketplace.json"),
-    ("install/claude-marketplace.json", root / "install/claude-marketplace.json"),
-]:
+
+
+def error(message):
+    errors.append(message)
+
+
+def load(label):
     try:
-        data[label] = json.loads(path.read_text())
-    except Exception as e:
-        errors.append(f"{label}: {e}")
+        value = json.loads((root / label).read_text(encoding="utf-8"))
+        if not isinstance(value, dict):
+            raise ValueError("expected a JSON object")
+        return value
+    except (OSError, ValueError) as exc:
+        error(f"{label}: {exc}")
+        return {}
 
-names = {data[m].get("name") for m in manifests if m in data}
-# Claude Code: no version on purpose, so every pushed commit is an update (the commit SHA is the version).
-versions = {data[m].get("version") for m in ("plugin.json", ".codex-plugin/plugin.json") if m in data}
-cm = data.get(".claude-plugin/marketplace.json", {}).get("plugins", [{}])[0]
-names.add(cm.get("name"))
-for label, d in ((".claude-plugin/plugin.json", data.get(".claude-plugin/plugin.json", {})), (".claude-plugin/marketplace.json", cm)):
-    if "version" in d: errors.append(f"{label}: remove 'version' so Claude Code tracks commits")
-# Git-free route: a URL marketplace whose plugin is the GitHub zip of main.
-zm = data.get("install/claude-marketplace.json", {}).get("plugins", [{}])[0]
-names.add(zm.get("name"))
-if "version" in zm: errors.append("install/claude-marketplace.json: remove 'version'")
-if zm.get("source", {}).get("url") != "https://github.com/go-silex/unkillable-skills/archive/refs/heads/main.zip":
-    errors.append("install/claude-marketplace.json: source must be the archive of main")
-names.add(data.get(".agents/plugins/marketplace.json", {}).get("plugins", [{}])[0].get("name"))
-if len(names) != 1: errors.append(f"plugin names differ: {names}")
-if len(versions) != 1: errors.append(f"versions differ: {versions}")
 
-skills = sorted(p for p in (root / "skills").iterdir() if p.is_dir())
-for d in skills:
-    f = d / "SKILL.md"
-    if not f.exists():
-        errors.append(f"{d.name}: SKILL.md missing"); continue
-    text = f.read_text()
-    m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
-    if not m:
-        errors.append(f"{d.name}: no frontmatter"); continue
-    fm = dict(re.findall(r"^(\w[\w-]*):\s*(.*)$", m.group(1), re.M))
-    if fm.get("name") != d.name: errors.append(f"{d.name}: name '{fm.get('name')}' != folder")
-    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", d.name) or len(d.name) > 64:
-        errors.append(f"{d.name}: name must be kebab-case, <= 64 chars")
-    desc = fm.get("description", "")
-    if not desc: errors.append(f"{d.name}: description missing")
-    if len(desc) > 1024: errors.append(f"{d.name}: description {len(desc)} chars > 1024")
-    if "—" in text: errors.append(f"{d.name}: em dash found")
-    for ref in re.findall(r"`(\w[\w-]*)` skill|the `(\w[\w-]*)` skill", text):
-        pass
+for label in ("plugin.json", "package.json", ".claude-plugin/plugin.json",
+              ".codex-plugin/plugin.json", ".claude-plugin/marketplace.json",
+              ".agents/plugins/marketplace.json", "install/claude-marketplace.json"):
+    data[label] = load(label)
 
+
+def required_string(obj, key, label):
+    value = obj.get(key)
+    if not isinstance(value, str) or not value.strip():
+        error(f"{label}: {key} must be a non-empty string")
+        return None
+    return value
+
+
+def plugin_entry(label):
+    entries = data[label].get("plugins")
+    if not isinstance(entries, list) or len(entries) != 1 or not isinstance(entries[0], dict):
+        error(f"{label}: expected exactly one plugin entry")
+        return {}
+    return entries[0]
+
+
+manifests = ("plugin.json", "package.json", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json")
+catalogues = (".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json", "install/claude-marketplace.json")
+names = {required_string(data[label], "name", label) for label in manifests}
+entries = {label: plugin_entry(label) for label in catalogues}
+names.update(required_string(entry, "name", label) for label, entry in entries.items())
+names.discard(None)
+catalogue_names = {required_string(data[label], "name", label) for label in catalogues}
+catalogue_names.discard(None)
+if len(catalogue_names) != 1:
+    error(f"marketplace names differ: {sorted(catalogue_names)}")
+for label in (".claude-plugin/marketplace.json", "install/claude-marketplace.json"):
+    owner = data[label].get("owner")
+    if not isinstance(owner, dict):
+        error(f"{label}: owner must be an object")
+    else:
+        required_string(owner, "name", f"{label}: owner")
+if len(names) != 1:
+    error(f"plugin names differ: {sorted(names)}")
+versions = {required_string(data[label], "version", label) for label in ("plugin.json", "package.json", ".codex-plugin/plugin.json")}
+versions.discard(None)
+if len(versions) != 1:
+    error(f"versions differ: {sorted(versions)}")
+if not isinstance(data["package.json"].get("omp"), dict):
+    error("package.json: omp must be an object")
+
+for label, obj in ((".claude-plugin/plugin.json", data[".claude-plugin/plugin.json"]),
+                   (".claude-plugin/marketplace.json", entries[".claude-plugin/marketplace.json"]),
+                   ("install/claude-marketplace.json", entries["install/claude-marketplace.json"])):
+    if "version" in obj:
+        error(f"{label}: remove version so Claude tracks commits")
+if entries[".claude-plugin/marketplace.json"].get("source") != "./":
+    error(".claude-plugin/marketplace.json: source must be ./")
+if entries[".agents/plugins/marketplace.json"].get("source") != {"source": "local", "path": "./"}:
+    error(".agents/plugins/marketplace.json: source must point to the local plugin root")
+if entries["install/claude-marketplace.json"].get("source") != {
+    "source": "archive", "url": "https://github.com/go-silex/unkillable-skills/archive/refs/heads/main.zip"
+}:
+    error("install/claude-marketplace.json: source must be the archive of main")
+if data[".codex-plugin/plugin.json"].get("skills") != "./skills/":
+    error(".codex-plugin/plugin.json: skills must point to ./skills/")
+extensions = data["plugin.json"].get("extensions", {})
+openai = extensions.get("com.openai", {}) if isinstance(extensions, dict) else {}
+onboarding = openai.get("onboardingSkill") if isinstance(openai, dict) else None
+if onboarding != "./skills/brain-check/SKILL.md" or not (root / "skills/brain-check/SKILL.md").is_file():
+    error("plugin.json: onboardingSkill must point to the existing brain-check skill")
+
+
+def scalar(value, label):
+    value = value.strip()
+    if not value:
+        return ""
+    if value.startswith('"'):
+        try:
+            parsed = json.loads(value)
+            if not isinstance(parsed, str):
+                raise ValueError("not a string")
+            return parsed
+        except ValueError:
+            error(f"{label}: invalid quoted scalar")
+            return ""
+    if value.startswith("'"):
+        if not re.fullmatch(r"'(?:[^']|'')*'", value):
+            error(f"{label}: invalid quoted scalar")
+            return ""
+        return value[1:-1].replace("''", "'")
+    if (value in ("null", "Null", "NULL", "~", "true", "false", "True", "False")
+            or value[0] in "[{|>&*!%@`'\"" or re.search(r":(?:\s|$)|\s#", value)):
+        error(f"{label}: quote this YAML string")
+        return ""
+    return value
+
+
+skills_dir = root / "skills"
+skills = sorted(p for p in skills_dir.iterdir() if p.is_dir()) if skills_dir.is_dir() else []
+if not skills:
+    error("skills: no skill directories found")
+skill_names = {d.name for d in skills}
+references = []
+total_chars = 0
+for directory in skills:
+    label = directory.name
+    try:
+        text = (directory / "SKILL.md").read_text(encoding="utf-8")
+    except OSError as exc:
+        error(f"{label}: SKILL.md unreadable: {exc}")
+        continue
+    match = re.match(r"\A---\r?\n(.*?)\r?\n---(?:\r?\n|$)", text, re.S)
+    if not match:
+        error(f"{label}: no frontmatter")
+        continue
+    fields = {}
+    for line in match.group(1).splitlines():
+        field = re.fullmatch(r"([\w-]+):(?:[ \t]*(.*))?", line)
+        if not field:
+            error(f"{label}: frontmatter fields must be one-line scalars")
+            continue
+        key, value = field.groups()
+        if key in fields:
+            error(f"{label}: duplicate {key}")
+        if key not in ("name", "description"):
+            error(f"{label}: non-portable frontmatter field {key}")
+        fields[key] = scalar(value or "", f"{label}: {key}")
+    if fields.get("name") != label:
+        error(f"{label}: name {fields.get('name')!r} != folder")
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", label) or len(label) > 64:
+        error(f"{label}: name must be kebab-case, <= 64 chars")
+    desc = fields.get("description", "")
+    if not desc.strip() or "\n" in desc or "\r" in desc:
+        error(f"{label}: description must be a non-empty single line")
+    total_chars += len(desc)
+    if len(desc) > 250:
+        warnings.append(f"{label}: description is {len(desc)} characters (target <= 250)")
+    if len(desc) > 1024:
+        error(f"{label}: description exceeds 1024 characters")
+    if "—" in text:
+        error(f"{label}: em dash found")
+    references.extend((label, ref) for ref in re.findall(r"`([a-z][a-z0-9-]*)` skill\b", text))
+for label, ref in references:
+    if ref not in skill_names:
+        error(f"{label}: referenced skill {ref!r} is missing")
+
+for warning in warnings:
+    print("WARN -", warning)
 if errors:
-    print("FAIL"); [print(" -", e) for e in errors]; sys.exit(1)
-print(f"OK: plugin '{names.pop()}' v{versions.pop()}, {len(skills)} skills: " + ", ".join(d.name for d in skills))
+    print("FAIL")
+    for message in errors:
+        print(" -", message)
+    sys.exit(1)
+print(f"OK: plugin '{next(iter(names))}' v{next(iter(versions))}, {len(skills)} skills, {total_chars} description characters")

@@ -1,6 +1,6 @@
 # Unkillable skills
 
-Daily rituals for your second brain, in every AI tool you use: Claude Code, OpenAI Codex (ChatGPT) and Google Antigravity. By [Unkillable Companies](https://github.com/go-silex).
+Daily rituals for your second brain in Claude Code, Codex, OMP and Google Antigravity. By [Unkillable Companies](https://github.com/go-silex).
 
 *Version française plus bas.*
 
@@ -22,15 +22,23 @@ Daily rituals for your second brain, in every AI tool you use: Claude Code, Open
 | `person` | Creates or updates a person's note; offers to update your CRM if it owns contacts. |
 | `draft` | Drafts an email, message or post in your voice, from what the brain knows. Never sends. |
 | `de-ai-ify` | Removes what makes a text sound AI-written, without changing what it says. |
-| `slides` | Sets up your brand kit once, then makes 16:9 HTML decks in your brand. |
+| [`slides`](skills/slides/SKILL.md) | Creates 16:9 HTML decks using the current team brand or a personal kit. Does not edit PowerPoint or Google Slides in place. |
 
 Skills talk in your language and follow your brain's own rules (paths, templates, naming, language of notes): see [BRAIN_CONTRACT.md](BRAIN_CONTRACT.md). They read your connected tools when your `AGENTS.md` lists them as sources of truth, and never send or write anything outside the brain without your yes.
+
+## One procedure, different teams
+
+Keep the **procedure** in the plugin. Point your [Brain map and sources of truth](BRAIN_CONTRACT.md) to the **current template** and its owner. For example, communications can update the deck design in Drive or SharePoint without editing Git. Someone preparing a deck reads that source and saves a separate draft. If a mapped template is inaccessible, request access rather than setting up a second master.
+
+A connector supplies access, not permission to publish. Review the export and its audience before sharing. A team using [Forge](https://github.com/go-silex/unkill-forge) can publish through its MCP connector; a local HTML file works without it.
+
+To build your own team procedures, see [Plugin Starter](https://github.com/go-silex/claude-plugin-starter).
 
 ## Install
 
 French quick guide: [INSTALL_FR.md](INSTALL_FR.md).
 
-**Nothing to install for Claude Code.** The command below adds the plugin from a zip on GitHub, so no Git is needed. Codex and Antigravity clone the repo: they need Git (`git --version` to check; on a Mac `xcode-select --install`, which also brings Python for `slides`; on Windows [Git for Windows](https://git-scm.com/downloads/win) with the option that adds Git to the PATH).
+Claude Code can use a ZIP without Git. For the Git-based routes, check `git --version` first. Choose one installation method per tool. A plugin installation keeps the procedures separate from your notes; copying into the vault is a fallback.
 
 ### Claude Code
 
@@ -57,13 +65,23 @@ For a notes folder you hand over, you can also declare the plugin in the folder'
 }
 ```
 
-### OpenAI Codex (CLI, IDE, ChatGPT desktop app)
+### Codex
+
 
 ```
 codex plugin marketplace add go-silex/unkillable-skills
 ```
 
-Then open the Plugins directory (`/plugins` in Codex, or Plugins in the ChatGPT desktop app), pick the **Unkillable Companies** marketplace, install **Unkillable**, and start a new session. Call a skill with `$` (for example `$done`) or list them with `/skills`. To get new skills: `codex plugin marketplace upgrade`, then restart the app.
+Run `codex plugin add unkillable@unkillable-companies` or select **Unkillable** from that marketplace in `/plugins`. Start a new session and try `$brain-check`. To refresh the marketplace, run `codex plugin marketplace upgrade`. In ChatGPT, check the skills and connectors available in your workspace separately.
+
+### OMP
+
+```sh
+omp plugin marketplace add go-silex/unkillable-skills
+omp plugin install unkillable@unkillable-companies
+```
+
+Open a new session in your notes folder and try `/skill:brain-check`.
 
 ### Google Antigravity
 
@@ -82,17 +100,21 @@ git clone https://github.com/go-silex/unkillable-skills
 bash unkillable-skills/scripts/install-into-vault.sh /path/to/your/vault
 ```
 
-This writes them to `.agents/skills/` (Codex, Antigravity, Cursor, Gemini CLI) and `.claude/skills/` (Claude Code). Re-run it after `git pull` to update.
+This fallback needs Bash, Python 3 and a writable vault. It installs into both `.agents/skills/` and `.claude/skills/`. Keep the `.unkillable-skills-install` metadata for future updates. Avoid concurrent edits while installing. Re-run after `git pull`.
+
+The installer checks both destinations before copying. It adopts identical legacy copies. If a same-name skill differs from both its installed baseline and the new source, the installer stops. Compare the files, preserve your changes outside the installation folders, move the conflicting copy aside, then re-run. Skills with other names are left alone.
 
 ## First run
 
-Open your notes folder in your tool and run `brain-check`. It reports what is missing, asks before changing anything, and makes sure your root `AGENTS.md` holds a `## Brain map` (where each thing lives) and a sources-of-truth table (which tool owns which fact). Every skill reads them, so the plugin adapts to your folders and your tools. Keep `AGENTS.md` as the only instruction file: Claude Code, Codex and Antigravity all read it. Do not add a `CLAUDE.md`, it would take precedence in Claude Code. Then run `interview` to fill the brain.
+Open your notes folder and run `brain-check`. It checks the `## Brain map` and sources of truth in `AGENTS.md`, then asks before changing anything. Confirm your tool actually loads those instructions before starting `interview`. Keep one set of rules, not a separate copy per assistant.
+
+To check the plugin itself from a checkout, run `python3 scripts/check.py`. The description budget is measured in characters, not tokens. The check does not prove a model picks the right skill.
 
 ---
 
 ## En français
 
-Les rituels quotidiens de ton second cerveau, dans tous tes outils IA : Claude Code, OpenAI Codex (ChatGPT) et Google Antigravity.
+Les rituels quotidiens de ton second cerveau dans Claude Code, Codex, OMP et Google Antigravity. La procédure est commune ; tes données, ta charte et tes modèles restent dans les outils que tu as choisis.
 
 - **Vérifier le cerveau** : `brain-check`. **Brancher un outil** : `connect`. **Remplir le cerveau** : `interview`.
 - **Début de session** : `welcome`. **Fin de session** : `done`.
@@ -101,6 +123,6 @@ Les rituels quotidiens de ton second cerveau, dans tous tes outils IA : Claude C
 - **Passer le relais** à une autre conversation : `save-context`. **Fiche d'une personne** : `person`.
 - **Rédiger** un mail ou un post dans ta voix : `draft`. **Enlever l'effet IA** d'un texte : `de-ai-ify`. **Faire un deck** à ta charte : `slides`.
 
-**Installer** : suis le [guide rapide](INSTALL_FR.md), puis lance `brain-check` dans ton dossier de notes. Il te dit ce qui manque et te demande avant de changer quoi que ce soit. Garde `AGENTS.md` comme seul fichier d'instructions, sans `CLAUDE.md`.
+**Installer** : suis le [guide rapide](INSTALL_FR.md), puis lance `brain-check` dans ton dossier de notes. Il te dit ce qui manque et te demande avant de changer quoi que ce soit. Garde tes règles dans `AGENTS.md` et vérifie que ton assistant les lit.
 
-**Appeler un skill** : `/unkillable:done` dans Claude Code, `$done` dans Codex, `/done` dans Antigravity. Tu peux aussi juste le dire : « on clôture la session », « vide mon inbox ».
+**Appeler un skill** : `/unkillable:done` dans Claude Code, `$done` dans Codex, `/skill:done` dans OMP, `/done` dans Antigravity. Tu peux aussi juste le dire : « on clôture la session », « vide mon inbox ».

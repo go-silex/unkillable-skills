@@ -1,6 +1,6 @@
 ---
 name: decision
-description: Logs an important decision in the second brain, one note per subject (for example "Price of offer X"), with the current decision on top and a dated history below, so a decision that changes several times stays in one place. Adds one line to the decisions log and the memory. Use when the user says "decision", "on a décidé", "log cette décision", "consigne ce choix", "we decided", "record this decision".
+description: Record a confirmed important choice and its history in the brain; use for "log this decision" or "on a décidé". To test an undecided idea, use challenge.
 ---
 
 # Decision
@@ -11,8 +11,8 @@ Keep the memory of important choices, simply. Talk in the user's language; conte
 
 Read the root `AGENTS.md` first; it wins over this skill on everything it states.
 
-- Paths from its `## Brain map`: Decisions, Memory. For a role missing from the map only: `00_COCKPIT/Decisions/`, `_System/MEMORY.md`.
-- The Decisions folder's `README.md` or `AGENTS.md`, and a `Decision.md` in the Templates folder, win over the format below.
+- Paths from its `## Brain map`: Decisions, Memory. For a role missing from the map only: `00_COCKPIT/Decisions/`, `_System/MEMORY.md`. Before writing outside local work, show the exact destination, content and audience, obtain explicit approval, and verify the result.
+- The Decisions folder's `README.md` or `AGENTS.md`, and `Decision.md` in the mapped Templates source, win over the format below. If the mapped source is unreadable, report it and stop rather than substituting a local template.
 
 ## Is it a decision?
 
@@ -30,6 +30,7 @@ So one note shows the decision in force and every change before it. A new note o
 ```markdown
 ---
 type: decision
+created: YYYY-MM-DD
 status: active
 area: <a company, a stream, a project>
 updated: YYYY-MM-DD
