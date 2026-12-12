@@ -64,14 +64,14 @@ En équipe, indique où se trouve le modèle à jour et qui le maintient. Par ex
 
 ## 3. Les commandes du quotidien
 
-| Pour… | Claude Code | Codex | Antigravity |
+| Pour… | Claude Code | Codex (menu `$` du plugin) | Antigravity |
 |---|---|---|---|
-| Faire le point en début de session | `/unkillable:welcome` | `$welcome` | `/welcome` |
-| Clore une session | `/unkillable:done` | `$done` | `/done` |
-| Noter une idée vite | `/unkillable:capture` | `$capture` | `/capture` |
-| Ranger l'inbox | `/unkillable:inbox` | `$inbox` | `/inbox` |
-| Brancher un nouvel outil (CRM, mail…) | `/unkillable:connect` | `$connect` | `/connect` |
-| Te faire challenger avant de trancher | `/unkillable:challenge` | `$challenge` | `/challenge` |
+| Faire le point en début de session | `/unkillable:welcome` | `unkillable:welcome` | `/welcome` |
+| Clore une session | `/unkillable:done` | `unkillable:done` | `/done` |
+| Noter une idée vite | `/unkillable:capture` | `unkillable:capture` | `/capture` |
+| Ranger l'inbox | `/unkillable:inbox` | `unkillable:inbox` | `/inbox` |
+| Brancher un nouvel outil (CRM, mail…) | `/unkillable:connect` | `unkillable:connect` | `/connect` |
+| Te faire challenger avant de trancher | `/unkillable:challenge` | `unkillable:challenge` | `/challenge` |
 
 Tu peux aussi le dire avec tes mots : « on reprend », « on clôture », « vide mon inbox », « j'ai connecté Attio ».
 

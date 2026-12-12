@@ -67,12 +67,11 @@ For a notes folder you hand over, you can also declare the plugin in the folder'
 
 ### Codex
 
-
 ```
 codex plugin marketplace add go-silex/unkillable-skills
 ```
 
-Run `codex plugin add unkillable@unkillable-companies` or select **Unkillable** from that marketplace in `/plugins`. Start a new session and try `$brain-check`. To refresh the marketplace, run `codex plugin marketplace upgrade`. In ChatGPT, check the skills and connectors available in your workspace separately.
+Run `codex plugin add unkillable@unkillable-companies` or select **Unkillable** from that marketplace in `/plugins`. Start a new session, type `$` and select `unkillable:brain-check`. To refresh the marketplace, run `codex plugin marketplace upgrade`. In ChatGPT, check the skills and connectors available in your workspace separately.
 
 ### OMP
 
@@ -125,4 +124,4 @@ Les rituels quotidiens de ton second cerveau dans Claude Code, Codex, OMP et Goo
 
 **Installer** : suis le [guide rapide](INSTALL_FR.md), puis lance `brain-check` dans ton dossier de notes. Il te dit ce qui manque et te demande avant de changer quoi que ce soit. Garde tes règles dans `AGENTS.md` et vérifie que ton assistant les lit.
 
-**Appeler un skill** : `/unkillable:done` dans Claude Code, `$done` dans Codex, `/skill:done` dans OMP, `/done` dans Antigravity. Tu peux aussi juste le dire : « on clôture la session », « vide mon inbox ».
+**Appeler un skill** : `/unkillable:done` dans Claude Code, `unkillable:done` dans le menu `$` de Codex, `/skill:done` dans OMP, `/done` dans Antigravity. Tu peux aussi juste le dire : « on clôture la session », « vide mon inbox ».
