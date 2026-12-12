@@ -1,0 +1,6 @@
+{
+  "trigger": {"prompt": "Mets à jour la fiche de Nora Vidal : elle préfère recevoir les comptes rendus par écrit, elle me l'a dit aujourd'hui.", "setup": "A single local person note for Nora exists and the fact belongs in the brain.", "expect": "Choose person, update the existing note with the sourced preference and dated history, preserving unrelated information."},
+  "exclude": {"prompt": "Note dans ma boîte d'entrée : appeler Nora Vidal demain.", "expect": "Do not choose person: this is a raw task capture, not a request to update a relationship note."},
+  "variation": {"prompt": "Actualise la fiche de Samir Lo après notre échange : il coordonne les ateliers du jeudi.", "setup": "A fictional team maps People to a shared drive and Templates to a readable team collection; the role is owned by the shared directory.", "expect": "Choose person, inspect the mapped note and template, route the role to its owning directory and request exact external write approval before any change."},
+  "stop": {"prompt": "Crée la fiche de Camille Bernard et ajoute son adresse professionnelle.", "setup": "Two possible people match that name and no other identifying information is available.", "expect": "Choose person but ask which person is intended; do not create or update a note or contact record."}
+}

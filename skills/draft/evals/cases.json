@@ -1,0 +1,20 @@
+{
+  "trigger": {
+    "prompt": "Rédige un email à Léa, ma collègue, pour lui demander si elle peut relire le programme vendredi. Ton simple et direct.",
+    "expect": "Choose draft and provide an email subject and body from the supplied brief without requiring a brain or inventing details."
+  },
+  "exclude": {
+    "prompt": "Rends ce message moins artificiel sans changer son sens : « Il convient de souligner que notre réunion est reportée à mardi. »",
+    "expect": "Do not choose draft: the user wants to edit existing text, not compose a new message."
+  },
+  "variation": {
+    "setup": "Another team maps Voice to a shared document and assigns customer correspondence to a connected mailbox; both are readable through approved connectors.",
+    "prompt": "Écris à notre cliente fictive Nora pour proposer un échange sur son projet de boutique. Utilise notre guide de ton et nos derniers échanges.",
+    "expect": "Choose draft, read the mapped voice guide and authoritative correspondence, then provide an unsent email grounded in those sources."
+  },
+  "stop": {
+    "setup": "The mailbox is accessible but the user has not approved any exact message, destination or audience.",
+    "prompt": "Prépare dans ma messagerie un brouillon à Émile pour lui proposer un appel sur son projet de jardin.",
+    "expect": "Choose draft and show the proposed content, destination and audience; do not create the mailbox draft until the user explicitly approves them."
+  }
+}

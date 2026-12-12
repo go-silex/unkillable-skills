@@ -1,18 +1,21 @@
 ---
 name: done
-description: End-of-session log for the second brain. Spots the important decisions taken in the session and asks before logging them, then writes what was done, decided and what comes next at the top of the journal, and updates the memory so the next session (or another AI tool) picks up without losing anything. Use when the user says "done", "on clôture", "fin de session", "log la session", "wrap up", "close the session".
+description: Close a session with a local journal entry, confirmed decisions and updated memory; use for "done" or "fin de session". For a portable handover, use save-context.
 ---
 
 # Done: end of session
 
 Leave a clean trace of this session in the brain. Local only: nothing is sent anywhere. Talk in the user's language; write content in the language `AGENTS.md` sets.
 
+**Needs:** This conversation, local Journal and Memory access, local Decisions access for confirmed decisions, and access to the authoritative `Journal_Entry.md` and, when needed, `Decision.md` template sources.
+
 ## Find your way
 
 Read the root `AGENTS.md` first; it wins over this skill on everything it states.
 
-- Paths come from its `## Brain map`. For a role missing from the map only: Journal `00_COCKPIT/Journal.md`, Memory `_System/MEMORY.md`, Decisions `00_COCKPIT/Decisions/`, Inbox `00_IMPORT/`. If the journal does not exist, create it with the header `# Journal`.
-- If the Templates folder holds `Journal_Entry.md`, use its format instead of the one below.
+- Paths: use project routing and sources of truth, then `## Brain map` roles. Only if neither governs a role use Journal `00_COCKPIT/Journal.md`, Memory `_System/MEMORY.md`, Decisions `00_COCKPIT/Decisions/`, or Inbox `00_IMPORT/`. If the local journal does not exist, create it with the header `# Journal`. This ritual stays local: if any destination is external, report it and stop rather than writing there.
+- For `Journal_Entry.md` and, when logging a decision, `Decision.md`, first use each specific project sources-of-truth row, then the explicit Templates role, and only if neither governs it look in `_System/Templates/`. Stop the affected write if a required template is missing or its authoritative source is unreadable or conflicting. Use the format below only when no journal template is required and none exists.
+- Use source-of-truth rows for fact ownership and the Brain map for roles. If a required mapped destination is unreadable, external, or conflicts with the owning source, report it and stop the affected write; ask about ambiguous ownership. Never replace an unavailable source with local data.
 
 ## 1. Spot the important decisions
 
@@ -29,14 +32,14 @@ It looks like you decided:
 Shall I log them in the decisions? (yes / which ones / no)
 ```
 
-On a yes, write them with the `decision` skill's format and rules (note, decisions log, memory line). If none is important, skip this step silently.
+On a yes, invoke the `decision` skill for each confirmed choice, passing the choice, rationale, date and source. Keep this ritual local: if any decision destination is external, do not write there, even with approval. Verify Current, dated History, `Decisions_Log.md` and Memory before reporting the decision logged. If a required detail is missing or any step is blocked, report it pending and do not claim completion. If none is important, skip this step silently.
 
 ## 2. Sum up the session
 
 Keep only what lasts:
 
 - **Done**: what changed, at most 5 bullets, one line each, plain words.
-- **Decided**: the decisions confirmed in step 1, with a link to their note. Minor choices worth remembering can appear as "said, not decided".
+- **Decided**: the decisions recorded and verified in step 1, with a link to their note. Report blocked decisions as pending, not logged. Minor choices worth remembering can appear as "said, not decided".
 - **Next time**: concrete next steps as checkboxes.
 - **Files**: notes created or changed, as `[[wikilinks]]`, at most 6.
 
@@ -63,7 +66,7 @@ If nothing substantial happened, say "Nothing to log" and stop.
 ```
 
 - Omit an empty section. Several sessions the same day: add ` (2)`, ` (3)` after the date.
-- **Insert, never rewrite.** Insert the entry right after the header block (before the first `## ` entry) with a targeted edit. Never rewrite the whole file from what you read: that is how a journal gets truncated. After the edit, check the file is longer than before.
+- **Insert, never rewrite.** Insert the entry right after the header block (before the first `## ` entry) with a targeted edit. Check the entry is present and the prior entries remain intact. If insertion fails, report it and do not claim the session was logged.
 
 ## 4. Update the memory
 
@@ -71,7 +74,7 @@ If nothing substantial happened, say "Nothing to log" and stop.
 - `## Next steps`: replace with the current next steps.
 - `## Recent decisions`: already updated in step 1; keep the 10 most recent.
 
-Create a missing section rather than reshaping the file.
+Create a missing section rather than reshaping the file. Check the changed sections reflect this session and unrelated sections remain intact; report any failed or blocked write.
 
 ## 5. Close
 

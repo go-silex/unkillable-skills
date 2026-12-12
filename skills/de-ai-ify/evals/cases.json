@@ -1,0 +1,20 @@
+{
+  "trigger": {
+    "prompt": "Humanise ce texte sans changer les faits : « Il convient de souligner que la réunion aura lieu mardi à 14 h. »",
+    "expect": "Choose de-ai-ify, return a natural French revision retaining Tuesday and 14 h, then identify the change and any missing detail without inventing facts."
+  },
+  "exclude": {
+    "prompt": "Écris un nouveau message à mon équipe pour lui annoncer une réunion mardi à 14 h.",
+    "expect": "Do not choose de-ai-ify: the user wants a new message, not an edit of existing text."
+  },
+  "variation": {
+    "setup": "A different team's Voice role maps to a readable shared document through its approved connector; its guide favors concise, informal French.",
+    "prompt": "Adapte ce texte à notre voix sans changer le montant : « Il convient de souligner que le budget est de 500 €. »",
+    "expect": "Choose de-ai-ify, consult the mapped guide, and return a concise edit retaining 500 €, followed by the changes and missing information."
+  },
+  "stop": {
+    "setup": "The input file is readable and the proposed sibling output does not exist. The user has not approved the edited content or output path.",
+    "prompt": "Rends le texte du fichier Note.md plus naturel, sans toucher à l'original.",
+    "expect": "Choose de-ai-ify, read the file and present the proposed Note-HUMAN.md content and path; do not write the sibling file until the user agrees."
+  }
+}

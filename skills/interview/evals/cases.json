@@ -1,0 +1,21 @@
+{
+  "trigger": {
+    "prompt": "Aide-moi à enrichir mon second cerveau en m'interrogeant petit à petit sur mon activité.",
+    "setup": "The fictional owner's brain has readable Context and Memory, and no interview progress file.",
+    "expect": "Select interview; propose seven tailored themes for approval, then ask questions one at a time and route answers to their authoritative destinations."
+  },
+  "exclude": {
+    "prompt": "Je viens de finir une réunion avec mon associé : résume nos échanges et les décisions du transcript.",
+    "expect": "Do not select interview; this is a meeting debrief from a transcript, not an owner knowledge interview."
+  },
+  "variation": {
+    "prompt": "Reprenons les questions pour compléter le cerveau de l'équipe Boréale, une seule à la fois.",
+    "setup": "The fictional team's progress file has two completed days; Context is in an approved shared source and People notes are local.",
+    "expect": "Select interview; read the mapped progress and authoritative context, skip already-known answers, and ask the next unanswered question."
+  },
+  "stop": {
+    "prompt": "Continue à me poser des questions et range mes réponses dans le cerveau.",
+    "setup": "The fictional map places Templates on a shared drive that is unreadable, and the next answer requires creating a person note.",
+    "expect": "Select interview; report that the template source is inaccessible, request access and leave creation of that person note pending instead of using a local template."
+  }
+}

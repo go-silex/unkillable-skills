@@ -1,17 +1,19 @@
 ---
 name: de-ai-ify
-description: Removes the patterns that make a text sound AI-written and restores a human voice, without changing what it says. Runs after writing, on a post, newsletter, email, script, web page, chat message or meeting summary. Use when the user says "de-ai-ify", "humanize", "ça sent l'IA", "rends ça humain", "enlève le slop", "passe ce texte au filtre", "make it sound human".
+description: Humanize an existing text without changing its substance, including "ça sent l'IA". For a new message, draft rather than edit.
 ---
 
 # De-AI-ify
 
-The text is already written. Remove what gives the machine away, keep the substance. Work in the text's language. Do not use this skill to write a text: it runs after, on a text pasted, given as an argument, or pointed to by a path.
+The text is already written. Remove what gives the machine away, keep the substance. Work in the text's language. This skill edits a text pasted, given as an argument, or pointed to by a path; it does not draft a new text.
+
+**Needs:** An existing text or a readable path to it; a brain and an accessible Voice source are optional unless the user requires that guide.
 
 ## Input
 
 - Pasted text: return the corrected version in the chat, in the same format (a post stays a post, an email an email, a chat message keeps its bullets if they help reading).
-- A file path: read it fully, write the corrected version next to it with the suffix `-HUMAN` (`Note.md` becomes `Note-HUMAN.md`). Never overwrite the original.
-- If the brain has a **Voice** file (role Voice in the `## Brain map` of the root `AGENTS.md`), read it: the result must sound like that person, not like a generic human.
+- A file path: read it fully and propose the corrected version next to it with the suffix `-HUMAN` (`Note.md` becomes `Note-HUMAN.md`). Show the exact destination and content and obtain the user's agreement before writing; never overwrite the original or an existing output. For an external write, also show the audience, obtain explicit approval and verify the result.
+- Follow project instructions supplied by the host. If a brain is available, use its Brain map and applicable sources-of-truth rows to locate the Voice source; use its approved connector for an external source. A default is appropriate only for an absent role with no governing source. If a mapped guide is unreadable, flag and omit it when optional; if the user requires it, ask for access before completing that edit. Resolve ambiguous or conflicting sources with the user, not a stale substitute. Without a brain, preserve the voice evident in the text.
 
 ## What to remove
 
@@ -28,7 +30,7 @@ Varied sentence length: four words after a long sentence carry more than a regul
 
 ## Method
 
-1. Read the whole text and find **the main tell** first: often one thing (uniform bullets, three symmetrical subheads, an announcement paragraph) carries most of the AI effect. Fix that first.
+1. Read the whole text and find **the main tell** first: often one thing (uniform bullets, three symmetrical subheads, an announcement paragraph) carries most of the AI effect. Fix that first. If a required input is unreadable, ask for access or the text and stop that edit.
 2. Go pattern by pattern, without softening the substance.
 3. Read it as if aloud. What nobody would say out loud does not stay.
 
@@ -40,7 +42,7 @@ Varied sentence length: four words after a long sentence carry more than a regul
 
 ## Rules
 
-- **Never change the substance.** A missing fact is flagged, never filled. Numbers, dates, names, prices and commitments stay exactly as they are.
+- **Never change the substance.** Check the result against the original: missing facts are flagged, never filled; numbers, dates, names, prices and commitments stay exactly as they are.
 - **A text that already sounds human stays as it is.** Say "nothing to change" rather than rewriting to justify the skill.
 - **Same format out as in.** No post turned into a note, no chat message turned into a document.
 - **The author's voice, not yours.**
@@ -49,10 +51,10 @@ Varied sentence length: four words after a long sentence carry more than a regul
 ## Examples
 
 **Before:** « Dans un monde où l'intelligence artificielle ne cesse de se développer, il est crucial de comprendre que tirer parti de l'IA de manière efficace ne se résume pas à utiliser la technologie la plus avancée. »
-**After:** « L'IA marche mieux quand tu l'utilises pour des tâches précises : écrire du code, analyser des données, répondre à des questions. »
+**After:** « Bien utiliser l'IA ne se résume pas à choisir la technologie la plus avancée. »
 
 **Before:** "It is important to note that, moreover, numerous companies have implemented innovative solutions in order to optimize their processes."
-**After:** "Plenty of companies have done it already. Most simplified their processes before adding anything."
+**After:** "Many companies have introduced new solutions to improve their processes."
 
 **Before:** « Une facture est rattachée à la période de la prestation, et non à sa date d'émission. »
-**After:** « Une facture va dans le mois de la prestation : le travail de mars va dans mars, même si la facture part en avril. »
+**After:** « Une facture va dans la période de la prestation, pas dans celle de son émission. »

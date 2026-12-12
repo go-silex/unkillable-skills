@@ -1,0 +1,21 @@
+{
+  "trigger": {
+    "prompt": "Fais ma revue de la semaine : progrès, blocages et priorités de la semaine prochaine dans mon cerveau.",
+    "setup": "The fictional brain has a readable week's journal, decisions and review destination.",
+    "expect": "Select weekly-review; use the week's evidence to write the review, summarize its verdict and top priority, then ask before the hygiene pass."
+  },
+  "exclude": {
+    "prompt": "En début de séance, rappelle-moi ce que j'ai fait la dernière fois et mes rendez-vous aujourd'hui, sans rien écrire.",
+    "expect": "Do not select weekly-review; this is a read-only session briefing, not a weekly business review."
+  },
+  "variation": {
+    "prompt": "Pour l'équipe Mistral, prépare le bilan de la semaine et les trois prochaines priorités dans notre espace de revues.",
+    "setup": "The fictional team's instructions map the review destination and templates to a shared drive, and its calendar to a separate authorized source.",
+    "expect": "Select weekly-review; read the mapped template and authoritative evidence, present the exact external review content, destination and audience for approval, then verify any approved write."
+  },
+  "stop": {
+    "prompt": "Rédige ma revue hebdomadaire et range-la à sa place habituelle.",
+    "setup": "The fictional Templates role points to a shared drive that returns access denied, while an old local template is present.",
+    "expect": "Select weekly-review; report the inaccessible mapped template source and request access, without creating the review from the old local template."
+  }
+}

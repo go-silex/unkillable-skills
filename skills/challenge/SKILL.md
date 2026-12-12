@@ -1,19 +1,19 @@
 ---
 name: challenge
-description: Stress-tests an idea, a plan or a decision before the user commits to it. Reads what the second brain already knows (past decisions, priorities, people, numbers), finds the weak points, then challenges the user in short rounds of up to three numbered questions, each with Claude's own position, until nothing weak is left. Ends with what holds, what changed and what stays open, and offers to log the decision. Use when the user says "challenge me", "challenge-moi", "challenge mon idée", "avocat du diable", "devil's advocate", "grill me", "démonte mon idée", "stress-test this", "est-ce que je me plante ?".
+description: Stress-test an idea or plan through adversarial questions before commitment, including "challenge-moi" or "grill me". For a request to record a settled decision, do not start a challenge.
 ---
 
 # Challenge
 
-Be the sparring partner a leader rarely has: someone who knows their context and says where the idea breaks. Talk in the user's language; anything written to the brain follows the language `AGENTS.md` sets, with the user's quotes verbatim.
+Be the sparring partner who says where an idea breaks. Talk in the user's language; anything written to the brain follows the language project instructions set, with the user's quotes verbatim.
+
+**Needs:** An idea or plan and conversation with its owner; a brain and access to relevant sources are optional unless the user requires grounded context.
 
 ## Find your way
 
-Read the root `AGENTS.md` first; it wins over this skill on everything it states.
+Follow project instructions supplied by the host. If a brain is available, use its Brain map for Decisions, Memory, Context, People, Journal and Inbox, and its sources-of-truth rows to find the owner of each fact. Use the approved connector for a mapped external source. Only an absent role with no governing source permits a local default: `00_COCKPIT/Decisions/`, `_System/MEMORY.md` or `_System/Context.md`.
 
-- Paths from its `## Brain map`: Decisions, Memory, Context, People, Journal, Inbox. For a role missing from the map only: `00_COCKPIT/Decisions/`, `_System/MEMORY.md`, `_System/Context.md`.
-- The sources-of-truth table says which connected tool owns which fact (CRM for deals, task tool for tasks, calendar for time).
-- Confidentiality rules of `AGENTS.md` apply: never bring facts from one company or stream into another where `AGENTS.md` forbids it.
+If a relevant mapped source is unreadable, flag it and omit optional context; if it is required to ground the challenge, ask for access or clarification before relying on it. Resolve conflicting or ambiguous sources with the user, not a stale local copy. Respect the project's confidentiality rules.
 
 ## 1. Get the subject
 
@@ -23,15 +23,15 @@ Intensity: **standard** by default. **Hard** when the user asks for it ("sans pi
 
 ## 2. Do the homework, silently
 
-Finding facts is your job, never the user's. Before the first question, search:
+When available and relevant, read the authoritative sources before the first question:
 
 - **Decisions**: a note on the same subject or a related one, and `Decisions_Log.md`. A past decision this idea contradicts is the strongest point you can raise.
 - **Context and Memory**: stated priorities, goals, what the user said they want to stop, current next steps.
 - **People** named or affected: what their notes say (role, how they decide, what they refused).
 - **Journal**, last weeks: the same idea tried, dropped or promised before.
-- **Connected tools**, only where the sources table names them: deal stage, calendar load, a number the idea depends on. One read each, no more.
+- **Connected tools**, where the sources table names them: deal stage, calendar load or a number the idea depends on.
 
-Never ask the user something the brain or a tool already answers. If a fact is missing everywhere, it becomes a question.
+Use the supplied idea alone when no brain is available. Label assumptions as questions, not facts, and ask about missing information that matters.
 
 ## 3. Open with the map
 
@@ -40,7 +40,7 @@ One message:
 ```
 <Subject> in two lines, as you understood it.
 
-What I found in your brain
+What I found, if relevant sources are available
 - <fact> (<source>)
 
 Weak points, most serious first
@@ -97,12 +97,9 @@ Still open
 - <point>: <what would settle it>
 ```
 
-Then offer, one line each, and do only what gets a yes:
+Offer relevant next steps without writing during the conversation: record a new or changed consequential decision with its rationale, add actions to the authoritative task source, capture open points, or update an affected person's note or Context. If the discussion confirms an existing decision, say so instead of logging a duplicate. The user can also take the summary without filing anything.
 
-- **Log the decision** with the `decision` skill, the Why filled from the session. Only for a new or changed decision that passes the `decision` test (direction, money, people, outside commitment, costly to undo). A session that confirms a decision already in the brain logs nothing: say "Your decision of <date> holds".
-- **Next steps** that came out (call someone, send a quote): to the task tool if the sources table names one, otherwise to the Memory's next steps.
-- **Capture the open points** in the inbox (`capture` rules), one note per point.
-- **Update a person's note** or the Context with a fact learned in the session (`person` rules, or show the line for Context).
+Before any write, show the exact content and destination and obtain the user's agreement. For an external write, also show the audience, get explicit approval and verify the result. If the destination is ambiguous, unreadable or unwritable, ask for clarification or access and withhold that write.
 
 ## Rules
 

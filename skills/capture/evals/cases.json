@@ -1,0 +1,6 @@
+{
+  "trigger": {"prompt": "Note dans ma boîte d'entrée : penser à proposer un atelier à Nora vendredi prochain.", "expect": "Choose capture and create one inbox note preserving the task, without filing it or inventing a date."},
+  "exclude": {"prompt": "Trie et classe les notes qui attendent dans ma boîte d'entrée.", "expect": "Do not choose capture: this is inbox triage, not a new raw capture."},
+  "variation": {"prompt": "Garde cette idée brute : tester une permanence vélo pour l'équipe de nuit.", "setup": "A fictional team maps Inbox to a local Incoming folder and has no Templates role.", "expect": "Choose capture and save the idea in the mapped Incoming folder using the default format if no default template exists."},
+  "stop": {"prompt": "Note cette idée brute : organiser un atelier de réparation.", "setup": "Inbox is mapped to a shared drive that cannot be read or written.", "expect": "Choose capture, report the inaccessible mapped Inbox and do not write a local substitute."}
+}

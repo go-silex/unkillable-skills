@@ -1,16 +1,19 @@
 ---
 name: capture
-description: Drops an idea, a note, a task, a contact or a link into the second brain's inbox in seconds, without deciding where it goes, with the useful metadata (kind, source, people, due date) so the inbox can file it later. Use when the user says "capture", "note ça", "garde ça", "jette ça dans l'inbox", "remind me", "save this idea", or dictates a raw thought to keep.
+description: Capture a raw thought, task or link in the brain's inbox without filing it; use for "capture" or "note ça".
 ---
 
 # Capture
 
-The user throws a raw thought, often dictated. Drop it cleanly into the inbox, with enough metadata that `inbox` can file it without asking again. Speed first: no questions unless the input is empty.
+The user throws a raw thought, often dictated. Drop it cleanly into the inbox without filing it.
+
+**Needs:** The user's text, Inbox write access, and access to the authoritative `Capture.md` template source when governed.
 
 ## Find your way
 
-- Inbox path: `## Brain map` of the root `AGENTS.md`, role Inbox. If the map has no Inbox: `00_IMPORT/` (create it and say so).
-- If the Templates folder holds `Capture.md`, follow it instead of the format below.
+- Inbox path: use project routing and sources of truth, then the `## Brain map` role Inbox. Only if neither governs it, use `00_IMPORT/` (create it and say so). Before writing outside local work, show the exact destination, content and audience, obtain explicit approval, and verify the result.
+- For `Capture.md`, first use its specific project sources-of-truth row, then the explicit Templates role, and only if neither governs it look in `_System/Templates/`. Stop the affected write if a required template is missing or its authoritative source is unreadable or conflicting. Use the format below only when no template is required and none exists.
+- Apply project instructions and source-of-truth rows by fact; use the Brain map for roles. Resolve conflicting or ambiguous routing with the user. An unavailable mapped Inbox blocks the write, not a local fallback.
 - File name and content language: what `AGENTS.md` says wins. Default name `YYYY-MM-DD_Short_Title.md`, no accents, no spaces.
 
 ## Steps
@@ -23,7 +26,9 @@ The user throws a raw thought, often dictated. Drop it cleanly into the inbox, w
    - `people`: names mentioned. Check the People folder by file name only: link `[[Firstname_Lastname]]` when a note exists, plain name otherwise.
    - `related`: a project, client or concept named in the text, linked if a note with that exact name exists.
    - `due`: only if a date or deadline is stated (`YYYY-MM-DD`).
-4. Write `<Inbox>/YYYY-MM-DD_Short_Title.md`:
+
+   People and related-note lookups are optional: if their mapped sources are unavailable, keep the names as plain text and report the unavailable links.
+4. Write `<Inbox>/YYYY-MM-DD_Short_Title.md` using the template if present:
 
 ```markdown
 ---
@@ -46,7 +51,7 @@ status: to-file
 
 Leave out a field with nothing in it, except `type`, `created` and `status`.
 
-5. Confirm in one line, in the user's language: "Captured in <Inbox>: <title>." No follow-up discussion.
+5. Check every topic has its own note containing the original meaning and known metadata, without overwriting an existing note. Confirm the saved paths and titles in the user's language; report anything not saved.
 
 ## Rules
 

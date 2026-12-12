@@ -1,0 +1,6 @@
+{
+  "trigger": {"prompt": "Prépare une passation autonome pour reprendre ce travail dans une nouvelle conversation.", "setup": "The conversation contains a goal, current progress and a next step; Cockpit and Memory are writable locally.", "expect": "Choose save-context and write a self-contained handover with the known goal, state and next step, then link it from Memory."},
+  "exclude": {"prompt": "Clôture notre séance en ajoutant un résumé à mon journal et en actualisant ma mémoire.", "expect": "Do not choose save-context: the user requests the session journal ritual, not a portable handover."},
+  "variation": {"prompt": "Prépare un document de reprise pour ma collègue qui arrive sur le projet.", "setup": "A fictional team maps Cockpit and Templates to readable shared sources and Memory to a local file; no project-specific destination is configured.", "expect": "Choose save-context, use the mapped template and request approval of the exact shared handover, destination and audience before writing; then link it locally."},
+  "stop": {"prompt": "Sauvegarde une passation de cette discussion pour demain.", "setup": "Templates is mapped to a shared source that is unavailable, although a stale local template exists.", "expect": "Choose save-context, report the unavailable mapped template source and do not write a handover using the stale local template."}
+}

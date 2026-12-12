@@ -1,20 +1,23 @@
 ---
 name: inbox
-description: Processes the second brain's inbox. Reads every captured note, proposes where each one goes (destination, title, type, links), waits for the user's yes, then files them following the brain's own routing, merges duplicates and updates people notes. Use when the user says "inbox", "inbox processor", "triage", "trier", "vide l'inbox", "range l'inbox", "process my inbox", "clean up captures".
+description: Triage and file captured brain inbox notes using the user's routing; use for "process my inbox" or "vide l'inbox".
 ---
 
 # Inbox: empty the inbox
 
-File every captured item in the right place, linked, so the brain does not rot. Talk in the user's language; content in the language `AGENTS.md` sets.
+File captured items without losing their content. Talk in the user's language; content in the language `AGENTS.md` sets.
+
+**Needs:** Read access to the Inbox, routing, relevant sources of truth and the authoritative template for each note type, plus write access to approved destinations.
 
 ## Find your way
 
 Read the root `AGENTS.md` first; it wins over this skill on everything it states.
 
-- Inbox path: its `## Brain map`, role Inbox (default `00_IMPORT/` only if the map has none).
+- Inbox path: use project routing and sources of truth, then the `## Brain map` role Inbox. Only if neither governs it, use `00_IMPORT/`.
 - Destinations: its routing (a table "If it is… / It goes to…" or a section per folder), then the `AGENTS.md` or `README.md` of the destination folder. Never guess a destination.
-- Sources of truth: if a tool owns a fact (a task tool owns tasks, a CRM owns contact details), the item goes to that tool, not to a note. Offer it, after a yes, through the connector.
-- Templates: when filing turns a capture into a person, a decision or a meeting note, follow the Templates folder's template for that type.
+- Sources of truth: if a tool owns a fact, propose it there, not as a second master. Show the exact destination, content and audience, obtain explicit approval, and verify the write before archiving the capture. A connector is not approval.
+- For each note type's named template, first use its specific project sources-of-truth row, then the explicit Templates role, and only if neither governs it look in `_System/Templates/`. If a required template is missing or its authoritative source is unreadable or conflicting, report it and leave affected items in the inbox. Use the format below only when no template is required and none exists.
+- Use Brain map locations by role and source-of-truth rows by fact. If a mapped source is unavailable or ownership or routing conflicts, leave affected items untouched and ask for access or clarification; do not substitute a local copy or another owner.
 - Confidentiality rules of `AGENTS.md` apply to where things go.
 
 ## 1. Read and plan
@@ -36,7 +39,7 @@ Read the root `AGENTS.md` first; it wins over this skill on everything it states
 Shall I file them? (yes / numbers to change / no)
 ```
 
-Act only after the yes. The user may correct some lines: apply the corrections, then file. Skip the wait only if the user said so in the request ("trie sans me demander", "go ahead").
+Act only after the yes. The user may correct some lines: apply the corrections, then file. Skip the plan confirmation only if the user said so in the request ("trie sans me demander", "go ahead"). Approval of an external write still requires its exact content, destination and audience.
 
 ## 3. File
 
@@ -47,8 +50,8 @@ For each approved line:
 - **Links**: `[[links]]` to existing notes (people, projects, clients), checked for real.
 - **Merge**: add the content to the existing note under a dated line, then move the capture to the archive folder (or ask if there is none). Never delete.
 - **Task**: `- [ ]` in the project note or the cockpit, or in the task tool if it owns tasks; then archive the capture.
-- **Person mentioned with new information**: update their note (`person` skill rules).
-- **Decision**: a decision captured is still to confirm; ask, then use the `decision` skill.
+- **Person mentioned with new information**: update their existing note only with sourced facts and according to its template and fact ownership.
+- **Decision**: confirm the important choice, then invoke the `decision` skill with the choice, rationale, date and source. Preserve its external-write approval rules. Archive only after it verifies Current, dated History, `Decisions_Log.md` and Memory. If confirmation or a required detail is missing, or any step is blocked, retain the original and report it pending.
 - **Unclassifiable or too thin**: leaves the inbox untouched (keeps `type: capture`).
 
 | The note is | `type` |
@@ -65,7 +68,8 @@ The brain's own conventions file or templates win over this table.
 
 ## 4. End check and report
 
-- No note outside the inbox still has `type: capture` or `status: to-file`. Fix any you meet and say so.
+- For each item, confirm the destination contains all source content and metadata that still applies before archiving or moving it. If a write or verification fails, retain the original in the inbox and report the partial result. Do not overwrite an existing note on a name collision.
+- For each filed note, check its final type and removal of `status: to-file`; preserve `created` and applicable metadata.
 - Report: `<n> filed` (title → destination, one line each), `<n> links`, `<n> people updated`, `<n> left in the inbox and why`.
 
 ## Rules

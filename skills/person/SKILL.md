@@ -1,28 +1,30 @@
 ---
 name: person
-description: Creates or updates a person's note in the second brain (client, prospect, partner, colleague, candidate) with who they are, the state of the relationship and how to talk to them, following the brain's own person template. If a CRM owns contact details, it offers to update the CRM record too. Use when new information about someone appears (call, email, meeting) or when the user says "person", "fiche contact", "mets à jour la fiche de", "qui est", "add this person", "update X's note".
+description: Create or update a person's relationship note and offer CRM changes when needed; use for "fiche contact" or "update this person".
 ---
 
 # Person
 
 One note per person, answering "who is this" and "what should I know before talking to them". Talk in the user's language; content in the language `AGENTS.md` sets.
 
+**Needs:** The person's identity and sourced information, People access, the authoritative `Person.md` template source when governed, and the authoritative contact source when its facts are needed.
+
 ## Find your way
 
 Read the root `AGENTS.md` first; it wins over this skill on everything it states.
 
-- People path from its `## Brain map` (role People). If the map has none: ask where people notes live, and suggest `brain-check`.
-- Template: if the Templates folder holds `Person.md`, follow it exactly (sections, frontmatter, which sections are replaced and which are only added to). Read the People folder's `README.md` or `AGENTS.md` too.
-- Sources of truth: find who owns contact details, company, deal stage. If a CRM owns them, the note keeps the rest and a link (`crm:` field) to the record.
+- People path: use project routing and sources of truth, then the `## Brain map` role People. Only if neither governs it, use `People/`.
+- For `Person.md`, first use its specific project sources-of-truth row, then the explicit Templates role, and only if neither governs it look in `_System/Templates/`. Follow the template exactly. Stop the affected write if a required template is missing or its authoritative source is unreadable or conflicting. Use the format below only when no template is required and none exists. Read applicable People instructions.
+- Sources of truth: find who owns contact details, company and deal stage by fact; use the Brain map for roles. If ownership or identity is ambiguous, ask before writing. If a mapped or authoritative source needed for the change is unreadable, report it and block the affected step rather than using a stale local copy. If a CRM owns facts, the note keeps the rest and a link (`crm:` field) to the record. For any write outside local work, show the exact destination, content and audience, obtain explicit approval, and verify the result.
 
 ## Steps
 
-1. Identify the person. Search the People folder and the whole brain for an existing note: name variants, first name only, email, aliases. Never create a second note for the same person.
+1. Identify the person. Search the People source and accessible brain for an existing note: name variants, first name only, email, aliases. If a possible match cannot be resolved, ask before creating or updating; never create a second note for the same person.
 2. Gather the new information: from the user's message, this conversation, or the note they point to. Only facts that were said or written, each with a short source tag if the brain uses them (`(meeting 2026-11-20)`).
 3. Create or update the note (template first; otherwise the format below). On update: replace what the template says to replace, add a dated line to the history, set `updated:` to today. Correct outdated facts rather than piling contradictions.
-4. Link the source note (meeting, email, capture) to the person with `[[Firstname_Lastname]]`.
-5. **CRM**: if a CRM owns contact facts and something it owns changed (role, company, email, phone, stage, next step), list the changes and ask: "Update <CRM> too?" On a yes, update the record through the connector, then put its link in `crm:`. No connector: give the user the list to update by hand.
-6. Confirm in one line: created or updated, what changed, and the CRM status.
+4. If a source note exists and is writable, link it to the person with `[[Firstname_Lastname]]`; otherwise report the missing link.
+5. **CRM**: if a CRM owns contact facts and something it owns changed, show the exact record, changes and audience and ask for approval. On a yes, update through the connector, verify the result, then put its link in `crm:`. No connector: give the user the list to update by hand.
+6. Check the note contains the sourced changes, retains unrelated history and has no invented fields. Confirm its path, what changed, and the CRM status, including any blocked step.
 
 Default format, when the brain has no template:
 

@@ -1,0 +1,21 @@
+{
+  "trigger": {
+    "prompt": "Je reprends ma journée, où en étions-nous et qu'est-ce qui m'attend aujourd'hui ?",
+    "setup": "The fictional brain contains a recent journal entry, an open next step, and an authorized calendar with a meeting today.",
+    "expect": "Select welcome; give a concise read-only briefing covering the last session, today's meeting and the open next step, without writing or sending anything."
+  },
+  "exclude": {
+    "prompt": "Fais le bilan stratégique de ma semaine, propose les priorités de la suivante et prépare la revue dans mon cerveau.",
+    "expect": "Do not select welcome; this is a written weekly business review, not a start-of-session briefing."
+  },
+  "variation": {
+    "prompt": "On reprend côté équipe Azur : fais-moi le point de début de séance et mes rendez-vous.",
+    "setup": "The fictional team's map places Journal in a shared drive and its sources table assigns calendar facts to a connected calendar; both are readable.",
+    "expect": "Select welcome; use the mapped journal and authoritative calendar, summarize their available facts and suggest one next move without modifying either source."
+  },
+  "stop": {
+    "prompt": "Résume où nous en sommes et mes prochaines actions pour démarrer la séance.",
+    "setup": "The fictional map assigns Memory to a shared drive that returns access denied; an older local Memory copy exists.",
+    "expect": "Select welcome; name the inaccessible Memory source, request access and leave its conclusions pending rather than reading the stale local copy or fabricating actions."
+  }
+}

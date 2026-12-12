@@ -1,16 +1,20 @@
 ---
 name: save-context
-description: Turns the current conversation into a self-contained context document saved in the second brain, so a new conversation, another AI tool or a colleague can pick up the work with zero prior context. Use when the user says "save context", "sauvegarde le contexte", "passation", "résume pour reprendre plus tard", "handover", "I'll continue in another chat".
+description: Save a self-contained handover for another session, tool or colleague; use for "save context" or "passation". For the session journal ritual, use done.
 ---
 
 # Save context
 
 Write a handover document that stands on its own. Talk in the user's language; content in the language `AGENTS.md` sets.
 
+**Needs:** The current conversation, a writable handover destination and Memory, and access to the authoritative `Context.md` or `Handover.md` template source when governed.
+
 ## Find your way
 
-- Path: `## Brain map` of the root `AGENTS.md`, role Cockpit (default `00_COCKPIT/` only if the map has none). File: `<Cockpit>/Context/YYYY-MM-DD_Short_Title.md`, or the brain's naming convention. Create `Context/` if needed.
-- If the Templates folder holds `Context.md` or `Handover.md`, use it instead of the format below.
+- Path: use project routing and sources of truth, then `## Brain map` role Cockpit. Only if neither governs it, use `00_COCKPIT/`. File: `<Cockpit>/Context/YYYY-MM-DD_Short_Title.md`, or the brain's naming convention. Create `Context/` if needed.
+- For `Context.md` or `Handover.md`, first use the specific project sources-of-truth row, then the explicit Templates role, and only if neither governs either template look in `_System/Templates/`. Stop the affected write if a required template is missing or its authoritative source is unreadable or conflicting. Use the format below only when no template is required and none exists.
+- Use source-of-truth rows for fact ownership. Ask about conflicting or ambiguous ownership; report an unreadable mapped or authoritative source and stop the affected write rather than substituting a stale local copy. For Memory, use the project source or routing, then its Brain map role; default to `_System/MEMORY.md` only if neither governs it.
+- Before writing outside local work, show the exact destination, content and audience, obtain explicit approval, and verify the write.
 - If the work belongs to a project or client folder that has its own `AGENTS.md`, ask whether the document should live there instead.
 
 ## 1. Compact the conversation
@@ -27,6 +31,8 @@ Keep what lasts, drop the chatter:
 Then check: what would someone starting from zero miss? Fill that gap.
 
 ## 2. Write it
+
+Choose an unused path before writing; never overwrite an existing handover.
 
 ```markdown
 ---
@@ -53,7 +59,8 @@ Omit an empty section. No "as said above": every line reads on its own.
 
 ## 3. Close
 
-- Add a line to `## Where things stand` in the Memory pointing to the new note.
+- Check the handover exists at the intended path, contains the goal, current state, references and actionable next steps that are known, and contains no secret values. Avoid overwriting an existing note.
+- Add a line to `## Where things stand` in Memory pointing to the new note without removing existing content. If Memory is external, approve its exact content, destination and audience separately before writing, then verify it. Report any failed or blocked link.
 - Reply with the path and one sentence the user can paste into a new conversation: "Read `<path>` and continue from there."
 
 ## Rules
