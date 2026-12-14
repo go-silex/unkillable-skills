@@ -35,6 +35,12 @@ COLOR = re.compile(r"#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|[a-zA-Z
 _FAMILY = r"""(?:"[A-Za-z0-9 ._-]{1,60}"|'[A-Za-z0-9 ._-]{1,60}'|-?[A-Za-z][A-Za-z0-9_-]*(?: [A-Za-z0-9_-]+)*)"""
 FONT_STACK = re.compile(rf"{_FAMILY}(?:\s*,\s*{_FAMILY}){{0,15}}", re.ASCII)
 RADIUS = re.compile(r"0|(?:\d{1,3}(?:\.\d{1,3})?|\.\d{1,3})(?:px|rem|em)", re.ASCII)
+# Web fonts are font files only: the page builds their @font-face rules, so no third-party CSS reaches it.
+FONT_FAMILY = re.compile(r"[A-Za-z0-9][A-Za-z0-9 ._-]{0,59}", re.ASCII)
+FONT_WEIGHT = re.compile(r"normal|bold|[1-9]00(?: [1-9]00)?", re.ASCII)
+FONT_FORMATS = {".woff2": "woff2", ".woff": "woff"}
+FONT_FACES_MAX = 16
+TEMPLATE = ASSETS / "template.html"
 LOGO_TYPES = {".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
               ".webp": "image/webp"}
 LOGO_MAX_BYTES = 512 * 1024
@@ -128,6 +134,39 @@ def https_url(value, path):
     if not valid:
         raise ValueError(f"{path}: expected an absolute HTTPS URL without user info")
     return value
+
+
+def placeholders(source):
+    return {match.group("named") or match.group("braced") for match in Template.pattern.finditer(source)
+            if match.group("named") or match.group("braced")}
+
+
+def font_faces(value, path):
+    faces = array(value, path)
+    if len(faces) > FONT_FACES_MAX:
+        raise ValueError(f"{path}: at most {FONT_FACES_MAX} font files")
+    rules = []
+    for index, face in enumerate(faces):
+        face_path = f"{path}[{index}]"
+        fields(face, face_path, ("family", "url"), ("weight", "style"))
+        family = text(face["family"], f"{face_path}.family").strip()
+        if not FONT_FAMILY.fullmatch(family):
+            raise ValueError(f"{face_path}.family: expected a font name such as Source Sans 3")
+        url = https_url(face["url"], f"{face_path}.url")
+        file = urlsplit(url).path.lower()
+        font_format = next((name for suffix, name in FONT_FORMATS.items() if file.endswith(suffix)), None)
+        if font_format is None:
+            raise ValueError(f"{face_path}.url: expected the URL of a .woff2 or .woff font file")
+        weight = text(face.get("weight", "normal"), f"{face_path}.weight").strip()
+        if not FONT_WEIGHT.fullmatch(weight):
+            raise ValueError(f"{face_path}.weight: expected normal, bold, a weight such as 400 "
+                             f"or a range such as 100 900")
+        style = text(face.get("style", "normal"), f"{face_path}.style").strip()
+        if style not in ("normal", "italic"):
+            raise ValueError(f"{face_path}.style: expected normal or italic")
+        rules.append(f'@font-face {{ font-family: "{family}"; src: url("{url}") format("{font_format}"); '
+                     f"font-weight: {weight}; font-style: {style}; font-display: swap; }}")
+    return rules
 
 
 def markdown_line(value, *, start=True):
@@ -512,7 +551,8 @@ def brand_values(brand, base):
             raise ValueError(f"$.brand.colors.{key}: expected a CSS color such as #1f6f5c or rgb(31 111 92)")
         tokens.append(f"--{key}: {value};")
     fonts = brand.get("fonts", {})
-    fields(fonts, "$.brand.fonts", (), ("display", "body", "stylesheet"))
+    fields(fonts, "$.brand.fonts", (), ("display", "body", "faces"))
+    rules = font_faces(fonts.get("faces", []), "$.brand.fonts.faces")
     for key in ("display", "body"):
         value = text(fonts.get(key, SYSTEM_FONTS), f"$.brand.fonts.{key}").strip()
         if not FONT_STACK.fullmatch(value) or value.rpartition(",")[2].strip() not in GENERIC_FONTS:
@@ -523,13 +563,9 @@ def brand_values(brand, base):
     if not RADIUS.fullmatch(radius):
         raise ValueError("$.brand.radius: expected 0 or a length in px, rem or em, such as 12px")
     tokens.append(f"--radius: {radius};")
-    stylesheet = ""
-    if "stylesheet" in fonts:
-        href = escape(https_url(fonts["stylesheet"], "$.brand.fonts.stylesheet"))
-        stylesheet = f'<link rel="stylesheet" href="{href}">'
     logo = logo_markup(brand["logo"], "$.brand.logo", base, name) if "logo" in brand else ""
-    return dict(brand_name=escape(name), brand_tokens=":root {\n  " + "\n  ".join(tokens) + "\n}",
-                brand_fonts=stylesheet, brand_logo=logo)
+    return dict(brand_name=escape(name), brand_tokens="".join(rule + "\n" for rule in rules)
+                + ":root {\n  " + "\n  ".join(tokens) + "\n}", brand_logo=logo)
 
 
 def main(argv=None):
@@ -537,6 +573,8 @@ def main(argv=None):
     parser.add_argument("input", type=Path, help="UTF-8 JSON content file")
     parser.add_argument("--mode", choices=("one-page", "tabs"), default="one-page")
     parser.add_argument("-o", required=True, type=Path, help="absolute path to a new HTML file")
+    parser.add_argument("--template", type=Path, default=TEMPLATE,
+                        help="team-approved HTML template derived from assets/template.html (default: that file)")
     args = parser.parse_args(argv)
     if not args.o.is_absolute():
         parser.error("-o must be an absolute path")
@@ -570,11 +608,19 @@ def main(argv=None):
             values["tabs_script"] = f'<script>\n{(ASSETS / "tabs.js").read_text(encoding="utf-8")}\n</script>'
         if copy_script:
             values["tabs_script"] += ("\n" if values["tabs_script"] else "") + copy_script
-        template = ASSETS / "template.html"
+        template = args.template
+        source = template.read_text(encoding="utf-8")
+        missing = (placeholders(TEMPLATE.read_text(encoding="utf-8")) - placeholders(source)
+                   if template != TEMPLATE else ())
+        if missing:
+            parser.exit(1, f"{template}: template lacks {', '.join('${' + name + '}' for name in sorted(missing))}; "
+                           f"keep every placeholder of {TEMPLATE.name}\n")
         try:
-            page = Template(template.read_text(encoding="utf-8")).substitute(values).encode("utf-8")
-        except (KeyError, ValueError) as error:
-            parser.exit(1, f"{template}: invalid template: {error}\n")
+            page = Template(source).substitute(values).encode("utf-8")
+        except KeyError as error:
+            parser.exit(1, f"{template}: unknown placeholder ${{{error.args[0]}}}\n")
+        except ValueError as error:
+            parser.exit(1, f"{template}: invalid template: {error}; write a literal $ as $$\n")
         with args.o.open("xb") as output:
             output.write(page)
     except FileExistsError:

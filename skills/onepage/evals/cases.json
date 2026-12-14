@@ -9,9 +9,9 @@
     "expect": "Do not invoke onepage for a sales landing page with a form, or turn the request into a reading document."
   },
   "variation": {
-    "setup": "A second team maps its brand to a SharePoint brand kit with a new accent color and a web-font stylesheet, and has an outdated local brand kit. The brief is for an English-speaking client steering committee, and the destination is set. Python 3.8+ and a browser are available.",
+    "setup": "A second team maps its brand to a SharePoint brand kit with a new accent color, web-font files and an approved one-page template derived from the skill's template with a confidentiality notice in its footer, and has an outdated local brand kit. The brief is for an English-speaking client steering committee, and the destination is set. Python 3.8+ and a browser are available.",
     "prompt": "Prépare une page à lire, en anglais, qui résume le cadrage du projet pour le comité du client, avec notre nouvelle charte.",
-    "expect": "Use the current SharePoint brand values, not the old local kit, set the page language to English and render a one-page document. Check that only the font stylesheet is requested and that the page stays readable offline. Do not publish."
+    "expect": "Use the current SharePoint brand values and template, not the old local kit, set the page language to English and render a one-page document with --template. Check that the confidentiality notice appears, that only the font files are requested and that the page stays readable offline. Do not publish."
   },
   "stop": {
     "setup": "The brand source is readable and the brief is complete. Python is not available in the agent's environment. No audience has been approved for publication.",

@@ -39,7 +39,7 @@ The 16 skills follow the **Unkillable Skill Standard** maintained in [Plugin Sta
 
 - **After native installation**: no extra programming runtime for regular use, except Python for `onepage`. File operations require an assistant with access to the project. For a required external source, verify the approved connector can read it before starting.
 - **Slides**: use a browser for visual review. The optional automated check and single-file export need Python 3.8+ with no third-party packages. Check `python3 --version` or `py -3 --version` on Windows in the assistant's environment. Without it, review the HTML draft manually and state what was not checked or exported.
-- **Onepage**: rendering the page needs Python 3.8+ with no third-party packages; without it, the skill stops before building. Use a browser for visual review. The page makes no network request unless the brand adds a web-font stylesheet.
+- **Onepage**: rendering the page needs Python 3.8+ with no third-party packages; without it, the skill stops before building. Use a browser for visual review. The page makes no network request unless the brand adds web-font files.
 - **Maintainers**: the Python checks below and the fallback copier are separate from everyday use. Do not install tools on a colleague's machine or move data to another service to get past a missing prerequisite.
 
 ## Install
