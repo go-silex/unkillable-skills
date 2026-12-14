@@ -6,11 +6,11 @@ Le plugin ajoute à ton outil IA les rituels de ton second cerveau : vider l'inb
 
 - **Claude Code** (app Claude desktop, onglet Code, ou terminal) : un compte Claude payant (Pro, Max, Team ou Enterprise). Rien d'autre à installer.
 - **Codex, OMP ou Antigravity** : vérifie que **Git** est installé dans le Terminal (Mac) ou PowerShell (Windows) avec `git --version`. Une réponse du type `git version 2.x` : c'est bon. Sinon :
-  - **Mac** : tape `xcode-select --install`, puis clique **Installer** dans la fenêtre qui s'ouvre (5 à 10 minutes, ton mot de passe Mac peut être demandé). Ça installe aussi Python, utile pour le skill `slides`.
+  - **Mac** : tape `xcode-select --install`, puis clique **Installer** dans la fenêtre qui s'ouvre (5 à 10 minutes, ton mot de passe Mac peut être demandé). Ça installe aussi Python, utile pour les skills `slides` et `onepage`.
   - **Windows** : installe **Git for Windows** depuis [git-scm.com/downloads/win](https://git-scm.com/downloads/win), options par défaut, en gardant cochée l'option qui ajoute Git au PATH.
   - Puis ferme et rouvre ton outil pour qu'il voie Git.
 
-**Après l’installation**, aucun des 15 skills n’exige Node.js, Python ou Bash pour suivre sa procédure principale. La ligne `Needs` de chacun indique les accès et outils nécessaires. Pour `slides`, un navigateur sert à relire le résultat. Le contrôle automatique et l’export en un seul fichier utilisent Python 3.8+ sans paquet tiers. Vérifie `python3 --version` ou `py -3 --version` sous Windows dans l’environnement de ton assistant. Si Python manque, tu peux conserver le brouillon HTML et le vérifier manuellement.
+**Après l’installation**, aucun skill n’exige Node.js ni Bash pour suivre sa procédure principale ; seul `onepage` exige Python 3.8+, sans paquet tiers, pour produire sa page. La ligne `Needs` de chacun indique les accès et outils nécessaires. Pour `slides` et `onepage`, un navigateur sert à relire le résultat. Pour `slides`, le contrôle automatique et l’export en un seul fichier utilisent aussi Python 3.8+ ; si Python manque, tu peux conserver le brouillon HTML et le vérifier manuellement. Vérifie `python3 --version` ou `py -3 --version` sous Windows dans l’environnement de ton assistant.
 
 ## 1. Installer, selon ton outil
 
@@ -62,7 +62,7 @@ Pour recevoir les nouveaux skills : relance la même commande.
 
 Ouvre ton dossier de notes dans l'outil (le dossier qui contient ton `AGENTS.md`). Puis lance `brain-check` : il vérifie que tout est en place et te demande avant de changer quoi que ce soit.
 
-En équipe, indique où se trouve le modèle à jour et qui le maintient. Par exemple, la communication garde la charte dans Drive ou SharePoint ; `slides` prépare une présentation **HTML distincte**. Si l’assistant ne peut pas lire le modèle, rétablis l’accès au lieu de créer une deuxième version. Le partage du résultat est une décision séparée.
+En équipe, indique où se trouve le modèle à jour et qui le maintient. Par exemple, la communication garde la charte dans Drive ou SharePoint ; `slides` prépare une présentation et `onepage` une page à lire, chacun en **HTML distinct**. Si l’assistant ne peut pas lire le modèle, rétablis l’accès au lieu de créer une deuxième version. Le partage du résultat est une décision séparée.
 
 ## 3. Les commandes du quotidien
 
@@ -88,6 +88,7 @@ La liste complète des skills est dans le [README](README.md).
 | `Plugin "unkillable" not found in marketplace` | La première commande (`marketplace add`) a échoué ou n'a pas été lancée : relance-la, puis la seconde. |
 | Les commandes `/unkillable:` n'apparaissent pas | Ouvre une nouvelle conversation (ou redémarre l'app). |
 | `python3: command not found` pendant `slides` | Demande la vérification manuelle du brouillon. Pour un export monofichier, utilise un environnement autorisé avec Python 3.8+. |
+| `python3: command not found` pendant `onepage` | Le skill s’arrête avant de produire la page. Utilise un environnement autorisé avec Python 3.8+. |
 
 ## Bon à savoir
 

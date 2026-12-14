@@ -23,6 +23,7 @@ Daily rituals for your second brain in Claude Code, Codex, OMP and Google Antigr
 | `draft` | Drafts an email, message or post in your voice, from what the brain knows. Never sends. |
 | `de-ai-ify` | Removes what makes a text sound AI-written, without changing what it says. |
 | [`slides`](skills/slides/SKILL.md) | Creates 16:9 HTML decks using the current team brand or a personal kit. Does not edit PowerPoint or Google Slides in place. |
+| [`onepage`](skills/onepage/SKILL.md) | Creates an HTML page to read, scrolling or tabbed, in the current team brand: roadmap, scoping note, proposal or recap. Not a deck or a landing page. |
 
 Skills talk in your language and follow your brain's own rules (paths, templates, naming, language of notes): see [BRAIN_CONTRACT.md](BRAIN_CONTRACT.md). They read your connected tools when your `AGENTS.md` lists them as sources of truth, and never send or write anything outside the brain without your yes.
 
@@ -34,10 +35,11 @@ A connector supplies access, not permission to publish. Review the export and it
 
 ## What users need
 
-The 15 skills follow the **Unkillable Skill Standard** maintained in [Plugin Starter](https://github.com/go-silex/claude-plugin-starter) (`plugins/starter/skills/skillify/references/standard.md`). Each skill states what it **needs** in its instructions. Start with a task, a source the user can actually read and a result someone can check. The source of a fact and the default folder for a type of note are different things: see the [resolution rules](BRAIN_CONTRACT.md#2--brain-map).
+The 16 skills follow the **Unkillable Skill Standard** maintained in [Plugin Starter](https://github.com/go-silex/claude-plugin-starter) (`plugins/starter/skills/skillify/references/standard.md`). Each skill states what it **needs** in its instructions. Start with a task, a source the user can actually read and a result someone can check. The source of a fact and the default folder for a type of note are different things: see the [resolution rules](BRAIN_CONTRACT.md#2--brain-map).
 
-- **After native installation**: no extra programming runtime for regular use. File operations require an assistant with access to the project. For a required external source, verify the approved connector can read it before starting.
+- **After native installation**: no extra programming runtime for regular use, except Python for `onepage`. File operations require an assistant with access to the project. For a required external source, verify the approved connector can read it before starting.
 - **Slides**: use a browser for visual review. The optional automated check and single-file export need Python 3.8+ with no third-party packages. Check `python3 --version` or `py -3 --version` on Windows in the assistant's environment. Without it, review the HTML draft manually and state what was not checked or exported.
+- **Onepage**: rendering the page needs Python 3.8+ with no third-party packages; without it, the skill stops before building. Use a browser for visual review. The page makes no network request unless the brand adds web-font files or the team's template loads its own assets.
 - **Maintainers**: the Python checks below and the fallback copier are separate from everyday use. Do not install tools on a colleague's machine or move data to another service to get past a missing prerequisite.
 
 ## Install
@@ -139,7 +141,7 @@ Les rituels quotidiens de ton second cerveau dans Claude Code, Codex, OMP et Goo
 - **Capturer** une idée : `capture`. **Vider l'inbox** : `inbox`.
 - **Revue de la semaine** : `weekly-review`. **Consigner une décision** : `decision`. **Te faire challenger** sur une idée avant de trancher : `challenge`.
 - **Passer le relais** à une autre conversation : `save-context`. **Fiche d'une personne** : `person`.
-- **Rédiger** un mail ou un post dans ta voix : `draft`. **Enlever l'effet IA** d'un texte : `de-ai-ify`. **Faire un deck** à ta charte : `slides`.
+- **Rédiger** un mail ou un post dans ta voix : `draft`. **Enlever l'effet IA** d'un texte : `de-ai-ify`. **Faire un deck** à ta charte : `slides`. **Faire une page de synthèse** à lire, à ta charte : `onepage`.
 
 **Installer** : suis le [guide rapide](INSTALL_FR.md), puis lance `brain-check` dans ton dossier de notes. Il te dit ce qui manque et te demande avant de changer quoi que ce soit. Garde tes règles dans `AGENTS.md` et vérifie que ton assistant les lit.
 
