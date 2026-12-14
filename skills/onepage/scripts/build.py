@@ -51,16 +51,8 @@ FRAME_FOREIGN = frozenset({"svg", "math"})
 FRAME_RESERVED_IDS = ("onepage-", "section-", "heading-", "tab-", "figure-")
 FRAME_URL_ATTRIBUTES = frozenset({"src", "href", "xlink:href", "poster", "action", "formaction", "background"})
 FRAME_SRCSET_ATTRIBUTES = frozenset({"srcset", "imagesrcset"})
-FRAME_CSS_ATTRIBUTES = frozenset({"style", "fill", "stroke", "filter", "mask", "clip-path", "cursor",
-                                  "marker-start", "marker-mid", "marker-end"})
 FRAME_URL_ALLOWED = re.compile(r"\s*(?:$|https:|data:|#|mailto:|tel:)", re.I)
 HTML_SPACE = " \t\n\f\r"
-_CSS_STRING = r""""((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'"""
-CSS_COMMENT = re.compile(r"/\*.*?(?:\*/|\Z)", re.S)
-CSS_URL = re.compile(rf"url\(\s*(?:{_CSS_STRING}|([^)]*?))\s*\)|@import\s+(?:{_CSS_STRING})", re.I | re.S)
-CSS_STRING = re.compile(_CSS_STRING, re.S)
-CSS_IMAGE_SET = re.compile(r"(?:-webkit-)?image-set\(", re.I)
-CSS_TYPE = re.compile(r"type\([^)]*\)", re.I)
 LOGO_TYPES = {".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
               ".webp": "image/webp"}
 LOGO_MAX_BYTES = 512 * 1024
@@ -184,34 +176,21 @@ def srcset_urls(value):
                 break
 
 
-def css_urls(css):
-    css = CSS_COMMENT.sub(" ", css)
-    for match in CSS_URL.finditer(css):
-        yield next(group for group in match.groups() if group is not None)
-    for match in CSS_IMAGE_SET.finditer(css):
-        depth, end = 1, match.end()
-        while end < len(css) and depth:
-            depth += {"(": 1, ")": -1}.get(css[end], 0)
-            end += 1
-        for string in CSS_STRING.finditer(CSS_TYPE.sub(" ", css[match.end():end])):
-            yield next(group for group in string.groups() if group is not None)
-
-
 class FrameCheck(HTMLParser):
-    """Read a team frame as a browser does: where its text sits, and which ids and URLs it uses."""
+    """Read a team frame as a browser does: where its text sits, and which ids and HTML URLs it uses.
+
+    The frame's CSS is not read: which of its URLs a browser loads is checked in the browser itself.
+    """
 
     def __init__(self, source):
         super().__init__(convert_charrefs=False)  # Keep each text chunk verbatim, at its source offset.
         self.lines = [0] + [index + 1 for index, char in enumerate(source) if char == "\n"]
         self.section = None
         self.opaque = []
-        self.style = None
         self.spans = []
         self.problem = None
         self.feed(source)
         self.close()
-        if self.style is not None:
-            self.check_css("".join(self.style))
 
     def report(self, message):
         if self.problem is None:
@@ -220,10 +199,6 @@ class FrameCheck(HTMLParser):
     def check_url(self, url):
         if not FRAME_URL_ALLOWED.match(url):
             self.report(f"{url[:80]!r}: use an absolute HTTPS URL or a data: URI, so the page renders from any folder")
-
-    def check_css(self, css):
-        for url in css_urls(css):
-            self.check_url(url)
 
     def check_attributes(self, tag, attrs):
         if tag == "base":
@@ -238,15 +213,11 @@ class FrameCheck(HTMLParser):
             elif name in FRAME_SRCSET_ATTRIBUTES:
                 for url in srcset_urls(value):
                     self.check_url(url)
-            elif name in FRAME_CSS_ATTRIBUTES:
-                self.check_css(value)
 
     def handle_starttag(self, tag, attrs):
         self.check_attributes(tag, attrs)
         if tag in FRAME_OPAQUE:
             self.opaque.append(tag)
-            if tag == "style":
-                self.style = []
         elif tag in ("head", "body") and not self.opaque:
             self.section = tag
 
@@ -260,17 +231,11 @@ class FrameCheck(HTMLParser):
     def handle_endtag(self, tag):
         if tag in self.opaque:
             del self.opaque[len(self.opaque) - 1 - self.opaque[::-1].index(tag):]
-            if tag == "style" and self.style is not None:
-                self.check_css("".join(self.style))
-                self.style = None
         elif tag == self.section and not self.opaque:
             self.section = None
 
     def handle_data(self, data):
-        if self.opaque:
-            if self.opaque[-1] == "style" and self.style is not None:
-                self.style.append(data)
-        elif self.section and not data.startswith("<"):
+        if self.section and not self.opaque and not data.startswith("<"):
             # Older Python versions hand an unfinished tag back as text; a browser swallows it instead.
             line, column = self.getpos()
             start = self.lines[line - 1] + column
