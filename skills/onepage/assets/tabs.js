@@ -1,5 +1,5 @@
 (() => {
-  const nav = document.querySelector('.navigation');
+  const nav = document.getElementById('onepage-navigation');
   const track = nav.querySelector('.navigation-track');
   const tabs = Array.from(track.querySelectorAll('a'));
   const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));

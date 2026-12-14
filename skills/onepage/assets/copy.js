@@ -1,5 +1,5 @@
 (() => {
-  const actions = document.querySelector('.page-actions');
+  const actions = document.getElementById('onepage-actions');
   const link = actions.querySelector('a');
   const button = actions.querySelector('button');
   const status = actions.querySelector('[aria-live]');

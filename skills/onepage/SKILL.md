@@ -15,7 +15,7 @@ Follow the project instructions, including the root `AGENTS.md` when present. Re
 
 The page takes the brand tokens of the `slides` skill's chassis: seven colors, display and body fonts, radius, plus the brand name, an optional logo and optional web-font files. Copy their current values into this page's JSON: that copy serves this page only, never as a new master. If no brand is mapped, ask for the authoritative source. A solo user who explicitly opts to establish one can follow that skill's `references/solo-setup.md`, which produces the same tokens; do not create a local kit by default.
 
-An approved one-page HTML template derived from this skill's `assets/template.html` is the branded starting point: render with its current version, read where the team keeps it. If the approved template is another format (a document or a mockup), carry its section order and mandatory notices into the JSON, and tell the user which of its visual elements the page does not reproduce.
+An approved one-page template, an HTML frame derived from this skill's `assets/template.html` that wraps the page in the team's header, footer, styles and notices, is the branded starting point: render with its current version, read where the team keeps it. If the approved template is another format (a document or a mockup), carry its section order and mandatory notices into the JSON, and tell the user which of its visual elements the page does not reproduce.
 
 Ask together for what is missing: audience, language, promise, expected decision or next step, content. Use facts and figures only from the user or current authoritative sources.
 
@@ -34,7 +34,7 @@ Choose **one-page** when order matters, **tabs** to consult self-contained parts
 
 ## 4. QA and local delivery
 
-- Open the actual HTML at 1440 and 390 px: title, logo, header and start of the content visible above the fold at 1440 px, sections readable, links usable, no horizontal page overflow; a table or a diagram uses the container width at 1440 px and scrolls in its frame at 390 px. Check text contrast against the brand colors, aiming for at least 4.5:1. Check that only the brand's font files, if any, are requested, and that the page stays readable offline. With a team template, check that its own elements and notices appear.
+- Open the actual HTML at 1440 and 390 px: title, logo, header and start of the content visible above the fold at 1440 px, sections readable, links usable, no horizontal page overflow; a table or a diagram uses the container width at 1440 px and scrolls in its frame at 390 px. Check text contrast against the brand colors, aiming for at least 4.5:1. Check that only the brand's font files and the template's own assets, if any, are requested, and that the page stays readable offline. With a team template, check that its own elements and notices appear.
 - One-page: the navigation reaches each section without hiding its title. Tabs: click another section and check that the panel title shows, including after scrolling to the bottom of a long tab, that the `#id` anchor follows the active tab and that focus stays on the tab; then test Left/Right arrows (wrapping) and Tab into the active content. With JavaScript off, all content stays reachable through the anchors.
 - Reread scope, facts and names for the intended audience.
 

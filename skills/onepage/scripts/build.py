@@ -40,7 +40,16 @@ FONT_FAMILY = re.compile(r"[A-Za-z0-9][A-Za-z0-9 ._-]{0,59}", re.ASCII)
 FONT_WEIGHT = re.compile(r"normal|bold|[1-9]00(?: [1-9]00)?", re.ASCII)
 FONT_FORMATS = {".woff2": "woff2", ".woff": "woff"}
 FONT_FACES_MAX = 16
+# The page's own markup fills the frame's ${head} and ${body}: a team frame never receives JSON text.
 TEMPLATE = ASSETS / "template.html"
+FRAME_SLOTS = ("lang", "head", "body")
+FRAME_RAW = (("<style", "</style"), ("<script", "</script"), ("<!--", "-->"), ("<title", "</title"),
+             ("<textarea", "</textarea"), ("<noscript", "</noscript"), ("<template", "</template"))
+FRAME_RESERVED_ID = re.compile(r"""\bid\s*=\s*["']?\s*(?:onepage|section|heading|tab|figure)-""", re.I)
+FRAME_URL = re.compile(r"""\b(?:src|href|poster|action|formaction|background|xlink:href)\s*=\s*"""
+                       r"""(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))|\bsrcset\s*=\s*(?:"([^"]*)"|'([^']*)')"""
+                       r"""|url\(\s*(?:"([^"]*)"|'([^']*)'|([^)\s]*))\s*\)|@import\s+(?:"([^"]*)"|'([^']*)')""", re.I)
+FRAME_URL_ALLOWED = re.compile(r"\s*(?:$|https:|data:|#|mailto:|tel:)", re.I)
 LOGO_TYPES = {".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
               ".webp": "image/webp"}
 LOGO_MAX_BYTES = 512 * 1024
@@ -136,9 +145,41 @@ def https_url(value, path):
     return value
 
 
-def placeholders(source):
-    return {match.group("named") or match.group("braced") for match in Template.pattern.finditer(source)
-            if match.group("named") or match.group("braced")}
+def frame_problem(source):
+    """Describe why a team frame cannot hold the page, or return None."""
+    slots = [(match.group("named") or match.group("braced"), match.start())
+             for match in Template.pattern.finditer(source) if match.group("named") or match.group("braced")]
+    names = [name for name, _ in slots]
+    for name in names:
+        if name not in FRAME_SLOTS:
+            return f"unknown placeholder ${{{name}}}; a frame holds only ${{lang}}, ${{head}} and ${{body}}"
+    for name in FRAME_SLOTS:
+        if names.count(name) != 1:
+            return f"expected ${{{name}}} exactly once"
+    lower = source.lower()
+    for name, position in slots:
+        if name == "lang":
+            continue
+        opening = re.search(rf"<{name}\b[^>]*>", lower)
+        if not opening or not opening.end() <= position < lower.find(f"</{name}", opening.end()):
+            return f"${{{name}}} must sit inside <{name}>"
+        before = lower[:position]
+        if before.rfind("<") > before.rfind(">") or any(before.rfind(start) > before.rfind(end)
+                                                        for start, end in FRAME_RAW):
+            return f"${{{name}}} must sit outside any tag, style, script or comment"
+    if re.search(r"<base\b", lower):
+        return "a <base> element would break the page's links"
+    if FRAME_RESERVED_ID.search(source):
+        return "ids starting with onepage-, section-, heading-, tab- or figure- are reserved for the page"
+    for match in FRAME_URL.finditer(source):
+        value = next(group for group in match.groups() if group is not None)
+        urls = [candidate.split()[0] for candidate in value.split(",") if candidate.split()] \
+            if match.group(4) is not None or match.group(5) is not None else [value]
+        for url in urls:
+            if not FRAME_URL_ALLOWED.match(url):
+                return (f"{url[:80]!r}: use an absolute HTTPS URL or a data: URI, "
+                        f"so the page renders from any folder")
+    return None
 
 
 def font_faces(value, path):
@@ -574,7 +615,7 @@ def main(argv=None):
     parser.add_argument("--mode", choices=("one-page", "tabs"), default="one-page")
     parser.add_argument("-o", required=True, type=Path, help="absolute path to a new HTML file")
     parser.add_argument("--template", type=Path, default=TEMPLATE,
-                        help="team-approved HTML template derived from assets/template.html (default: that file)")
+                        help="team-approved HTML frame derived from assets/template.html (default: that file)")
     args = parser.parse_args(argv)
     if not args.o.is_absolute():
         parser.error("-o must be an absolute path")
@@ -598,7 +639,7 @@ def main(argv=None):
         if filename:
             download, copy, copied, failed = (("Télécharger .md", "Copier", "Copié", "Copie impossible") if values["lang"] == "fr"
                                               else ("Download .md", "Copy", "Copied", "Copy failed"))
-            values["page_actions"] = (f'\n    <div class="page-actions"><a download="{filename}" '
+            values["page_actions"] = (f'\n    <div class="page-actions" id="onepage-actions"><a download="{filename}" '
                                       f'href="data:text/markdown;charset=utf-8,{quote(markdown, safe="")}">{download}</a>'
                                       f'<button type="button" hidden>{copy}</button>'
                                       f'<span aria-live="polite" data-copied="{copied}" data-failed="{failed}"></span></div>')
@@ -608,17 +649,15 @@ def main(argv=None):
             values["tabs_script"] = f'<script>\n{(ASSETS / "tabs.js").read_text(encoding="utf-8")}\n</script>'
         if copy_script:
             values["tabs_script"] += ("\n" if values["tabs_script"] else "") + copy_script
+        head = Template((ASSETS / "head.html").read_text(encoding="utf-8")).substitute(values)
+        body = Template((ASSETS / "body.html").read_text(encoding="utf-8")).substitute(values)
         template = args.template
-        source = template.read_text(encoding="utf-8")
-        missing = (placeholders(TEMPLATE.read_text(encoding="utf-8")) - placeholders(source)
-                   if template != TEMPLATE else ())
-        if missing:
-            parser.exit(1, f"{template}: template lacks {', '.join('${' + name + '}' for name in sorted(missing))}; "
-                           f"keep every placeholder of {TEMPLATE.name}\n")
+        frame = template.read_text(encoding="utf-8")
+        problem = frame_problem(frame) if template != TEMPLATE else None
+        if problem:
+            parser.exit(1, f"{template}: {problem}\n")
         try:
-            page = Template(source).substitute(values).encode("utf-8")
-        except KeyError as error:
-            parser.exit(1, f"{template}: unknown placeholder ${{{error.args[0]}}}\n")
+            page = Template(frame).substitute(lang=values["lang"], head=head, body=body).encode("utf-8")
         except ValueError as error:
             parser.exit(1, f"{template}: invalid template: {error}; write a literal $ as $$\n")
         with args.o.open("xb") as output:
