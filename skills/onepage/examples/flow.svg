@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320">
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="head" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+  <rect class="zone hi" x="20" y="118" width="920" height="130" rx="14"/>
+
+  <rect class="pill" x="60" y="20" width="200" height="54" rx="27"/>
+  <text class="pill-t" x="160" y="53" text-anchor="middle">Email</text>
+  <rect class="pill" x="380" y="20" width="200" height="54" rx="27"/>
+  <text class="pill-t" x="480" y="53" text-anchor="middle">Phone</text>
+  <rect class="pill" x="700" y="20" width="200" height="54" rx="27"/>
+  <text class="pill-t" x="800" y="53" text-anchor="middle">Form</text>
+
+  <path class="ln" d="M160 74 V156" marker-end="url(#head)"/>
+  <path class="ln" d="M480 74 L322 156" marker-end="url(#head)"/>
+  <path class="ln" d="M800 74 L402 156" marker-end="url(#head)"/>
+  <path class="ln" d="M460 194 H498" marker-end="url(#head)"/>
+
+  <text class="zt halo hi" x="38" y="142">PILOT<tspan class="zs"> · one type of request</tspan></text>
+  <rect class="box" x="40" y="158" width="420" height="72" rx="10"/>
+  <text class="t" x="250" y="189" text-anchor="middle">Shared list</text>
+  <text class="s" x="250" y="211" text-anchor="middle">one line per request, with its context</text>
+  <rect class="box hi" x="500" y="158" width="420" height="72" rx="10"/>
+  <text class="t" x="710" y="189" text-anchor="middle">Owner and next step</text>
+  <text class="s" x="710" y="211" text-anchor="middle">visible to the whole team</text>
+
+  <rect class="note" x="20" y="266" width="920" height="42" rx="10"/>
+  <text class="s" x="38" y="292">Out of scope: mail and tracking tools stay unchanged.</text>
+</svg>

@@ -11,6 +11,11 @@ jobs:
           persist-credentials: false
       - run: python3 scripts/check.py
       - run: python3 skills/slides/scripts/embed.py --check skills/slides/assets/sample_deck.html
+      - name: Render the onepage example in both modes
+        run: |
+          out=$(mktemp -d)
+          python3 skills/onepage/scripts/build.py skills/onepage/examples/roadmap.json --mode one-page -o "$out/one-page.html"
+          python3 skills/onepage/scripts/build.py skills/onepage/examples/roadmap.json --mode tabs -o "$out/tabs.html"
       - name: Install, preserve local edits and reconcile a partially updated vault
         shell: bash
         run: |

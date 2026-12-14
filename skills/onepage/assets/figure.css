@@ -1,0 +1,30 @@
+.figure {
+  margin: 1.25rem 0 0;
+  padding: clamp(.75rem, 1.5vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+}
+.figure-scroll { max-inline-size: 100%; overflow-x: auto; }
+.figure svg { display: block; inline-size: 100%; min-inline-size: 600px; block-size: auto; font-family: var(--font-body); fill: var(--ink); }
+.figure .zone { fill: color-mix(in srgb, var(--bg) 60%, transparent); stroke: var(--line); }
+.figure .zone.hi { fill: color-mix(in srgb, var(--accent) 8%, transparent); stroke: var(--accent); }
+.figure .box { fill: var(--bg); stroke: color-mix(in srgb, var(--ink) 30%, var(--line)); stroke-width: 1.2; }
+.figure .box.hi { stroke: var(--accent); }
+.figure .pill { fill: var(--ink); }
+.figure .note { fill: none; stroke: color-mix(in srgb, var(--ink) 30%, transparent); stroke-dasharray: 4 4; }
+.figure .t { fill: var(--ink); font-size: 17px; font-weight: 600; }
+.figure .s { fill: var(--ink-soft); font-size: 13.5px; font-weight: 400; }
+.figure .zt { fill: var(--ink); font-size: 14px; font-weight: 600; letter-spacing: .08em; }
+.figure .zs { fill: var(--ink-soft); font-weight: 400; letter-spacing: 0; }
+.figure .pill-t { fill: var(--bg); font-size: 16px; font-weight: 600; }
+.figure .pill-s { fill: color-mix(in srgb, var(--bg) 75%, var(--ink)); font-size: 13px; }
+.figure .lbl { fill: var(--ink); font-size: 13.5px; }
+.figure .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 6px; stroke-linejoin: round; }
+.figure .halo.hi { stroke: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.figure .ln { fill: none; stroke: var(--ink-soft); stroke-width: 1.5; }
+.figure .ln.soft { stroke: color-mix(in srgb, var(--ink) 38%, transparent); }
+.figure .ln.faint { stroke: color-mix(in srgb, var(--ink) 20%, transparent); }
+.figure .ln.dash { stroke-dasharray: 5 4; }
+.figure .area { fill: color-mix(in srgb, var(--ink) 6%, transparent); stroke: none; }
+.figure .fill, .figure .head { fill: var(--ink-soft); }

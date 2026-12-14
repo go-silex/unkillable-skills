@@ -1,0 +1,100 @@
+.chapter-body h3 {
+  margin-block: 1.55rem .45rem;
+  font-size: clamp(1.02rem, 1.2vw, 1.15rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.015em;
+}
+.chapter-body h3 + * { margin-block-start: .45rem; }
+.chapter-body ol { margin-block-end: 0; padding-inline-start: 1.45em; }
+.table-scroll {
+  max-inline-size: 100%;
+  margin-block: 1.15rem 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+}
+.chapter-body table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  min-inline-size: 100%;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.chapter-body th, .chapter-body td {
+  padding: .62rem .85rem;
+  border-block-end: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+.chapter-body tbody tr:last-child td { border-block-end: 0; }
+.chapter-body thead th {
+  background: color-mix(in srgb, var(--ink) 5%, var(--surface));
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.chapter-body tbody tr:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.chapter-body pre {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  padding: .9rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  font-size: .84rem;
+  line-height: 1.55;
+}
+.chapter-body code, .lead code {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: .85em;
+  padding: .1em .34em;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--ink);
+}
+.chapter-body pre code {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-size: inherit;
+}
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem .75rem;
+  margin-block-start: 1.15rem;
+  font-size: .84rem;
+}
+.page-actions a, .page-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  padding: .38rem .78rem;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.page-actions [hidden] { display: none; }
+.page-actions a:hover, .page-actions button:hover {
+  background: var(--bg);
+  border-color: var(--ink);
+}
+.page-actions [aria-live] {
+  color: var(--ink-soft);
+  font-size: .8rem;
+}
+@media (max-width: 48rem) {
+  .chapter-body thead th { white-space: normal; }
+  .chapter-body th, .chapter-body td { padding: .5rem .65rem; font-size: .83rem; }
+}

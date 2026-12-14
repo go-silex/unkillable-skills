@@ -1,0 +1,75 @@
+{
+  "lang": "en",
+  "brand": {
+    "name": "Example Team",
+    "colors": {
+      "bg": "#fbfaf7",
+      "surface": "#f1efe8",
+      "ink": "#1b1f1d",
+      "ink-soft": "#4f5753",
+      "accent": "#0f6e66",
+      "accent-ink": "#ffffff",
+      "line": "#d8d4c9"
+    },
+    "fonts": {
+      "display": "ui-serif, Georgia, Cambria, \"Times New Roman\", serif",
+      "body": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+    },
+    "radius": "10px",
+    "logo": "logo.svg"
+  },
+  "eyebrow": "Roadmap · Example",
+  "title": "Fewer back-and-forths, more time to answer.",
+  "lead": "Our priority: every request has a **visible owner and next step**, without asking the team to change all its tools.",
+  "markdown": "roadmap-example.md",
+  "sections": [
+    {
+      "id": "stake",
+      "title": "Why we start here",
+      "label": "The stake",
+      "paragraphs": [
+        "Requests arrive through several channels. The team loses time finding their context before it can even answer.",
+        "We start by making follow-up readable. Automation comes later, on the repetitive tasks we will have observed."
+      ]
+    },
+    {
+      "id": "priorities",
+      "title": "Two steps, in this order",
+      "label": "Priorities",
+      "paragraphs": ["Start with one type of request, then decide with the team whether this path deserves to be extended."],
+      "blocks": [
+        { "figure": {
+          "svg": "flow.svg",
+          "alt": "Pilot requests arrive by email, phone or form and join a shared list, where each one has an owner and a next step visible to the whole team. Mail and tracking tools stay unchanged."
+        } },
+        { "steps": [
+          "Gather the pilot's requests in a shared list, with one owner for each.",
+          "Test the handover: reread a few closed requests and check that the next action was always identifiable."
+        ] }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "What stays out of scope",
+      "label": "Scope",
+      "paragraphs": ["The pilot replaces neither mail nor the existing tracking tools. We do not migrate history and we trigger no automatic reminder."],
+      "blocks": [
+        { "table": {
+          "columns": ["Topic", "During the pilot", "After the pilot"],
+          "rows": [
+            ["Mail", "Unchanged", "Unchanged"],
+            ["Request list", "One type of request", "Decided together"],
+            ["Reminders", "None", "Only if the pilot shows a need"]
+          ]
+        } }
+      ]
+    },
+    {
+      "id": "decision",
+      "title": "The decision to take together",
+      "label": "Next",
+      "paragraphs": ["Choose the pilot's type of request and name the person who will coordinate the trial. At the end of the pilot, decide together to continue, adjust or return to the current way of working."],
+      "links": [{ "label": "Pilot notes (example link)", "url": "https://example.com/pilot" }]
+    }
+  ]
+}

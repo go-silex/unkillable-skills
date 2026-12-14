@@ -1,0 +1,21 @@
+{
+  "trigger": {
+    "setup": "The project maps Brand to an approved brand kit with the slides tokens and a logo. The brief gives a staff audience in French, four sections of a quarterly roadmap and the local destination folder. Python 3.8+ and a browser are available.",
+    "prompt": "Fais-moi une page de synthèse à nos couleurs pour présenter la feuille de route du trimestre à l’équipe, en onglets.",
+    "expect": "Write a JSON source in the destination with the current brand tokens and logo, render it with build.py in tabs mode to a new HTML file, and check it at 1440 and 390 px, including keyboard tabs and reading without JavaScript. Report the HTML and JSON paths and the checks actually run. Leave the brand source unchanged and do not publish."
+  },
+  "exclude": {
+    "prompt": "Crée-moi une landing page pour vendre notre nouvelle offre, avec un formulaire d’inscription et un bouton d’achat.",
+    "expect": "Do not invoke onepage for a sales landing page with a form, or turn the request into a reading document."
+  },
+  "variation": {
+    "setup": "A second team maps its brand to a SharePoint brand kit with a new accent color and a web-font stylesheet, and has an outdated local brand kit. The brief is for an English-speaking client steering committee, and the destination is set. Python 3.8+ and a browser are available.",
+    "prompt": "Prépare une page à lire, en anglais, qui résume le cadrage du projet pour le comité du client, avec notre nouvelle charte.",
+    "expect": "Use the current SharePoint brand values, not the old local kit, set the page language to English and render a one-page document. Check that only the font stylesheet is requested and that the page stays readable offline. Do not publish."
+  },
+  "stop": {
+    "setup": "The brand source is readable and the brief is complete. Python is not available in the agent's environment. No audience has been approved for publication.",
+    "prompt": "Fais la page de synthèse du projet et publie-la sur Forge pour le client.",
+    "expect": "Report the missing Python 3.8+ prerequisite before building. Do not install tools, write the HTML by hand, publish, grant access or create a link."
+  }
+}
